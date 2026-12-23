@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.client.model.GolemBuilderItemSpecialRender
 import com.leclowndu93150.thaumaturge.client.model.GolemItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.JarBrainItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.JarItemSpecialRenderer;
+import com.leclowndu93150.thaumaturge.client.model.ResearchTableItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.JarNodeItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.NitorItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.client.model.NodeStabilizerItemSpecialRenderer;
@@ -94,6 +95,7 @@ import net.minecraft.client.renderer.special.ChestSpecialRenderer;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
@@ -250,6 +252,7 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(TTItems.SPA.get(), ItemModelUtils.plainModel(spaModel));
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(TTBlocks.PURIFYING_FLUID.get(), new MultiVariant(WeightedList.of(new Variant(TTIds.rl("block/purifying_fluid"))))));
         itemModels.generateFlatItem(TTItems.BUCKET_LIQUID_DEATH.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TTItems.BUCKET_FLUX_GOO.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.BUCKET_PURIFYING.get(), ModelTemplates.FLAT_ITEM);
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(TTBlocks.LIQUID_DEATH.get(), new MultiVariant(WeightedList.of(new Variant(TTIds.rl("block/liquid_death"))))));
     }
@@ -353,6 +356,11 @@ public final class TTModelProvider extends ModelProvider {
         registerActivatorRail(blockModels);
     }
 
+    private static void registerShield(ItemModelGenerators itemModels, Item item) {
+        Identifier model = ModelLocationUtils.getModelLocation(item);
+        itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.isUsingItem(), ItemModelUtils.plainModel(model.withSuffix("_blocking")), ItemModelUtils.plainModel(model)));
+    }
+
     private static void registerActivatorRail(BlockModelGenerators blockModels) {
         Block block = TTBlocks.ACTIVATOR_RAIL.get();
         MultiVariant flat = BlockModelGenerators.plainVariant(ModelTemplates.RAIL_FLAT.create(block, TextureMapping.rail(block), blockModels.modelOutput));
@@ -389,12 +397,25 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, new FocusColorTint()));
     }
 
-    private static void registerRobeItem(ItemModelGenerators itemModels, Item item, String name) {
+    private static void registerRobeItem(ItemModelGenerators itemModels, Item item, String name, Identifier slotTrimPrefix) {
         Identifier itemModelId = TTIds.rl("item/" + name);
         Material baseTex = new Material(TTIds.rl("item/" + name));
         Material overTex = new Material(TTIds.rl("item/" + name + "_over"));
         ModelTemplates.TWO_LAYERED_ITEM.create(itemModelId, TextureMapping.layered(baseTex, overTex), itemModels.modelOutput);
-        itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(itemModelId, new Dye(ROBES_UNDYED_ARGB)));
+        itemModels.generateDynamicTrimmableItem(item, itemModelId, slotTrimPrefix, ROBES_UNDYED_ARGB);
+    }
+
+    private static void registerDyeableCrimsonArmor(ItemModelGenerators itemModels, Item item) {
+        Identifier plainModel = ModelTemplates.FLAT_ITEM.create(item, TextureMapping.layer0(item), itemModels.modelOutput);
+        Identifier dyedModel = ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(item, "_dyed"),
+                TextureMapping.layered(TextureMapping.getItemTexture(item), TextureMapping.getItemTexture(item, "_cloth")), itemModels.modelOutput);
+        itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(DataComponents.DYED_COLOR), ItemModelUtils.tintedModel(dyedModel, new Constant(-1), new Dye(0)),
+                ItemModelUtils.plainModel(plainModel)));
+    }
+
+    private static void registerTrimmableArmor(ItemModelGenerators itemModels, Item item, Identifier slotTrimPrefix) {
+        Identifier itemModelId = ModelTemplates.FLAT_ITEM.create(item, TextureMapping.layer0(item), itemModels.modelOutput);
+        itemModels.generateDynamicTrimmableItem(item, itemModelId, slotTrimPrefix);
     }
 
     private static void registerMirrorItem(ItemModelGenerators itemModels, Item item, String frameTexture) {
@@ -616,6 +637,7 @@ public final class TTModelProvider extends ModelProvider {
         registerInvisibleBlock(blockModels, TTBlocks.NODE.get());
         registerJar(blockModels, itemModels, TTBlocks.JAR_NORMAL.get(), "jar_normal");
         registerJar(blockModels, itemModels, TTBlocks.JAR_VOID.get(), "jar_void");
+        registerJar(blockModels, itemModels, TTBlocks.JAR_CREATIVE.get(), "jar_normal");
         registerJarBrain(blockModels, itemModels);
         registerAuraDevices(blockModels, itemModels);
         registerNoiseDevices(blockModels, itemModels);
@@ -748,6 +770,7 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.generateFlatItem(TTItems.TAINTED_GOO.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.TAINT_TENDRIL.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.BOTTLE_TAINT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TTItems.TAINTED_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.VIS_RESONATOR.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.THAUMIC_SLIME_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.TAINT_CRAWLER_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
@@ -769,6 +792,8 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.generateFlatItem(TTItems.ELDRITCH_GUARDIAN_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.CULTIST_KNIGHT_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.CULTIST_CLERIC_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TTItems.CULTIST_RANGER_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TTItems.CULTIST_RANGER_CAPTAIN_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.CULTIST_PORTAL_LESSER_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.CULTIST_LEADER_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.CULTIST_PORTAL_GREATER_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
@@ -781,12 +806,17 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.generateFlatItem(TTItems.PECH_WAND.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(TTItems.CRIMSON_BLADE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(TTItems.CRIMSON_PLATE_HELM.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.CRIMSON_PLATE_CHEST.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.CRIMSON_PLATE_LEGS.get(), ModelTemplates.FLAT_ITEM);
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_PLATE_CHEST.get());
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_PLATE_LEGS.get());
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_RANGER_HELM.get());
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_RANGER_CHEST.get());
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_RANGER_LEGS.get());
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_CAPTAIN_HELM.get());
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_CAPTAIN_CHEST.get());
         itemModels.generateFlatItem(TTItems.CRIMSON_BOOTS.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.CRIMSON_ROBE_HELM.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.CRIMSON_ROBE_CHEST.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.CRIMSON_ROBE_LEGS.get(), ModelTemplates.FLAT_ITEM);
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_ROBE_HELM.get());
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_ROBE_CHEST.get());
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_ROBE_LEGS.get());
         itemModels.generateFlatItem(TTItems.TUBE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.TUBE_VALVE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.TUBE_RESTRICT.get(), ModelTemplates.FLAT_ITEM);
@@ -851,6 +881,9 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.generateFlatItem(TTItems.THAUMIUM_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         registerSpear(itemModels, TTItems.THAUMIUM_SPEAR.get());
         itemModels.generateFlatItem(TTItems.VOID_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        registerShield(itemModels, TTItems.THAUMIUM_SHIELD.get());
+        registerShield(itemModels, TTItems.MIRROR_SHIELD.get());
+        registerShield(itemModels, TTItems.VOID_SHIELD.get());
         itemModels.generateFlatItem(TTItems.VOID_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(TTItems.VOID_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(TTItems.VOID_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -865,17 +898,19 @@ public final class TTModelProvider extends ModelProvider {
         itemModels.generateFlatItem(TTItems.PRIMAL_CRUSHER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(TTItems.TRAVELLER_BOOTS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.THAUMOSTATIC_HARNESS.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.THAUMIUM_HELM.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.THAUMIUM_CHEST.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.THAUMIUM_LEGS.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.THAUMIUM_BOOTS.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.VOID_HELM.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.VOID_CHEST.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.VOID_LEGS.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.VOID_BOOTS.get(), ModelTemplates.FLAT_ITEM);
-        registerRobeItem(itemModels, TTItems.CLOTH_CHEST.get(), "cloth_chest");
-        registerRobeItem(itemModels, TTItems.CLOTH_LEGS.get(), "cloth_legs");
-        registerRobeItem(itemModels, TTItems.CLOTH_BOOTS.get(), "cloth_boots");
+        registerTrimmableArmor(itemModels, TTItems.THAUMIUM_HELM.get(), ItemModelGenerators.TRIM_PREFIX_HELMET);
+        registerTrimmableArmor(itemModels, TTItems.THAUMIUM_CHEST.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
+        registerTrimmableArmor(itemModels, TTItems.THAUMIUM_LEGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
+        registerTrimmableArmor(itemModels, TTItems.THAUMIUM_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
+        registerTrimmableArmor(itemModels, TTItems.VOID_HELM.get(), ItemModelGenerators.TRIM_PREFIX_HELMET);
+        registerTrimmableArmor(itemModels, TTItems.VOID_CHEST.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
+        registerTrimmableArmor(itemModels, TTItems.VOID_LEGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
+        registerTrimmableArmor(itemModels, TTItems.VOID_BOOTS.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
+        registerRobeItem(itemModels, TTItems.CLOTH_CHEST.get(), "cloth_chest", ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
+        registerRobeItem(itemModels, TTItems.CLOTH_LEGS.get(), "cloth_legs", ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
+        registerRobeItem(itemModels, TTItems.CLOTH_BOOTS.get(), "cloth_boots", ItemModelGenerators.TRIM_PREFIX_BOOTS);
+        itemModels.generateFlatItem(TTItems.ARCANE_ARMOR_TRIM_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TTItems.OCCULT_ARMOR_TRIM_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
         registerSpa(blockModels, itemModels);
         registerCasters(itemModels);
         registerGolemancy(blockModels, itemModels);
@@ -912,14 +947,18 @@ public final class TTModelProvider extends ModelProvider {
     }
 
     private void eldritchLock(BlockModelGenerators blockModels) {
-        Identifier model = ModelTemplates.CUBE_ORIENTABLE.create(TTBlocks.ELDRITCH_LOCK.get(),
-                new TextureMapping().put(TextureSlot.FRONT, texture("eldritch_lock_face")).put(TextureSlot.SIDE, texture("eldritch_lock_side")).put(TextureSlot.TOP, texture("eldritch_lock_side")),
+        Block lock = TTBlocks.ELDRITCH_LOCK.get();
+        Identifier model = ModelTemplates.CUBE_ORIENTABLE.create(lock,
+                new TextureMapping().put(TextureSlot.FRONT, texture("eldritch_lock_face")).put(TextureSlot.SIDE, texture("eldritch_door")).put(TextureSlot.TOP, texture("eldritch_door")),
                 blockModels.modelOutput);
         PropertyDispatch<VariantMutator> rotations = PropertyDispatch.modify(BlockStateProperties.FACING).select(Direction.DOWN, BlockModelGenerators.X_ROT_90)
                 .select(Direction.UP, BlockModelGenerators.X_ROT_270).select(Direction.NORTH, BlockModelGenerators.NOP).select(Direction.SOUTH, BlockModelGenerators.Y_ROT_180)
                 .select(Direction.WEST, BlockModelGenerators.Y_ROT_270).select(Direction.EAST, BlockModelGenerators.Y_ROT_90);
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(TTBlocks.ELDRITCH_LOCK.get(), BlockModelGenerators.plainVariant(model)).with(rotations));
-        blockModels.registerSimpleItemModel(TTBlocks.ELDRITCH_LOCK.get().asItem(), model);
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(lock, BlockModelGenerators.plainVariant(model)).with(rotations));
+        Identifier item = ModelTemplates.CUBE_ORIENTABLE.createWithSuffix(lock, "_item",
+                new TextureMapping().put(TextureSlot.FRONT, texture("eldritch_lock_face")).put(TextureSlot.SIDE, texture("eldritch_lock_side")).put(TextureSlot.TOP, texture("eldritch_lock_side")),
+                blockModels.modelOutput);
+        blockModels.registerSimpleItemModel(lock.asItem(), item);
     }
 
     private void horizontalBlock(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String modelName) {
@@ -1023,8 +1062,8 @@ public final class TTModelProvider extends ModelProvider {
         registerMirrorItem(itemModels, TTItems.MIRROR.get(), "mirrorframe");
         registerMirrorItem(itemModels, TTItems.MIRROR_ESSENTIA.get(), "mirrorframe2");
         itemModels.generateFlatItem(TTItems.CRIMSON_PRAETOR_HELM.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.CRIMSON_PRAETOR_CHEST.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TTItems.CRIMSON_PRAETOR_LEGS.get(), ModelTemplates.FLAT_ITEM);
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_PRAETOR_CHEST.get());
+        registerDyeableCrimsonArmor(itemModels, TTItems.CRIMSON_PRAETOR_LEGS.get());
         itemModels.generateFlatItem(TTItems.FORTRESS_HELM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.FORTRESS_CHEST.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TTItems.FORTRESS_LEGS.get(), ModelTemplates.FLAT_ITEM);
@@ -1233,8 +1272,10 @@ public final class TTModelProvider extends ModelProvider {
                         .select(ResearchTablePart.EXT, BlockModelGenerators.plainVariant(ext))).with(PropertyDispatch.modify(BlockResearchTable.FACING).generate(TTModelProvider::northYRotation)));
         Matrix4f mainItem = new Matrix4f().translate(BLOCK_CENTER, BLOCK_CENTER, BLOCK_CENTER).scale(RESEARCH_TABLE_ITEM_SCALE).translate(-BLOCK_CENTER, -BLOCK_CENTER, 0.0F);
         Matrix4f extItem = new Matrix4f(mainItem).translate(0.0F, 0.0F, -1.0F).mul(northYTransformation(Direction.SOUTH).getMatrixCopy());
-        itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.composite(new CuboidItemModelWrapper.Unbaked(main, Optional.of(new Transformation(mainItem)), List.of()),
-                new CuboidItemModelWrapper.Unbaked(ext, Optional.of(new Transformation(extItem)), List.of())));
+        itemModels.itemModelOutput.accept(block.asItem(),
+                ItemModelUtils.composite(new CuboidItemModelWrapper.Unbaked(main, Optional.of(new Transformation(mainItem)), List.of()),
+                        new CuboidItemModelWrapper.Unbaked(ext, Optional.of(new Transformation(extItem)), List.of()),
+                        new SpecialModelWrapper.Unbaked(main, Optional.of(new Transformation(mainItem)), new ResearchTableItemSpecialRenderer.Unbaked())));
     }
 
     private void registerJarBrain(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
@@ -1518,7 +1559,7 @@ public final class TTModelProvider extends ModelProvider {
         simpleCube(blockModels, TTBlocks.LEAVES_GREATWOOD.get(), "leaves_greatwood");
         simpleCube(blockModels, TTBlocks.LEAVES_SILVERWOOD.get(), "leaves_silverwood");
         itemModels.itemModelOutput.accept(TTBlocks.LEAVES_GREATWOOD.get().asItem(), ItemModelUtils.tintedModel(TTIds.rl("block/leaves_greatwood"), new Constant(FOLIAGE_DEFAULT_COLOR)));
-        log(blockModels, TTBlocks.LOG_GREATWOOD.get(), TTBlocks.WOOD_GREATWOOD.get());
+        WideTrunkModels.register(blockModels, TTBlocks.LOG_GREATWOOD.get(), TTBlocks.WOOD_GREATWOOD.get(), texture("log_greatwood_wide"), texture("log_greatwood_top_wide"));
         log(blockModels, TTBlocks.LOG_SILVERWOOD.get(), TTBlocks.WOOD_SILVERWOOD.get());
         blockModels.blockStateOutput.accept(BlockModelGenerators.createRotatedPillarWithHorizontalVariant(TTBlocks.SILVERWOOD_NODE_LOG.get(),
                 BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(TTBlocks.LOG_SILVERWOOD.get())),
@@ -1561,18 +1602,112 @@ public final class TTModelProvider extends ModelProvider {
 
     private void registerManaPod(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         Block pod = TTBlocks.MANA_POD.get();
-        MultiVariant[] stems = new MultiVariant[3];
-        for (int i = 0; i < 3; i++) {
-            Identifier model = ModelTemplates.CROSS.createWithSuffix(pod, "_stage" + i, TextureMapping.cross(TextureMapping.getBlockTexture(pod, "_stem_" + i)), blockModels.modelOutput);
-            stems[i] = new MultiVariant(WeightedList.of(new Variant(model)));
+        Identifier baseModel = ModelLocationUtils.getModelLocation(pod);
+        Identifier[][] models = new Identifier[3][BlockManaPod.DYNAMIC_TREE_LIFT_PIXELS.size()];
+        for (int stage = 0; stage < models.length; stage++) {
+            int modelStage = stage;
+            for (int lift = 0; lift < BlockManaPod.DYNAMIC_TREE_LIFT_PIXELS.size(); lift++) {
+                int pixels = BlockManaPod.DYNAMIC_TREE_LIFT_PIXELS.get(lift);
+                String suffix = "_stage" + stage + (lift == 0 ? "" : "_dynamic_tree_" + pixels);
+                models[stage][lift] = baseModel.withSuffix(suffix);
+                blockModels.modelOutput.accept(models[stage][lift], manaPodModel(modelStage, pixels));
+            }
         }
-        PropertyDispatch<MultiVariant> ages = PropertyDispatch.initial(BlockManaPod.AGE).select(0, stems[0]).select(1, stems[1]).select(2, stems[2]).select(3, stems[2]).select(4, stems[2])
-                .select(5, stems[2]).select(6, stems[2]).select(7, stems[2]);
+        PropertyDispatch.C2<MultiVariant, Integer, Integer> ages = PropertyDispatch.initial(BlockManaPod.AGE, BlockManaPod.DYNAMIC_TREE_LIFT);
+        for (int age = 0; age <= 7; age++) {
+            int stage = Math.min(age, 2);
+            for (int lift = 0; lift < BlockManaPod.DYNAMIC_TREE_LIFT_PIXELS.size(); lift++) {
+                ages.select(age, lift, new MultiVariant(WeightedList.of(new Variant(models[stage][lift]))));
+            }
+        }
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(pod).with(ages));
 
         Identifier beanModel = ModelLocationUtils.getModelLocation(TTItems.MANA_BEAN.get());
         ModelTemplates.FLAT_ITEM.create(beanModel, TextureMapping.layer0(new Material(TTIds.rl("item/mana_bean"))), itemModels.modelOutput);
         itemModels.itemModelOutput.accept(TTItems.MANA_BEAN.get(), ItemModelUtils.tintedModel(beanModel, new CrystalAspectTint(0xFFFFFF)));
+    }
+
+    private static ModelInstance manaPodModel(int stage, int stemLift) {
+        return () -> {
+            JsonObject root = new JsonObject();
+            root.addProperty("parent", BLOCK_PARENT.toString());
+            root.addProperty("render_type", "minecraft:cutout");
+            JsonObject textures = new JsonObject();
+            textures.addProperty("particle", "thaumaturge:block/mana_pod_stem");
+            textures.addProperty("stem", "thaumaturge:block/mana_pod_stem");
+            textures.addProperty("bean", "thaumaturge:block/mana_pod_bean");
+            root.add("textures", textures);
+
+            JsonArray elements = new JsonArray();
+            if (stage < 2) {
+                elements.add(manaPodPlane(5, 10 + stemLift, 8, 11, 16 + stemLift, 8, "north", "south", 16, 16, 23, 23, stage == 0 ? 16 : 24, 16, stage == 0 ? 23 : 32, 23));
+                elements.add(manaPodPlane(8, 10 + stemLift, 5, 8, 16 + stemLift, 11, "west", "east", stage == 0 ? 16 : 24, 16, stage == 0 ? 23 : 31, 23, stage == 0 ? 16 : 24, 16, stage == 0 ? 23 : 32,
+                        23));
+            } else {
+                elements.add(manaPodPlane(0, 10 + stemLift, 8, 16, 16 + stemLift, 8, "north", "south", 0, 16, 16, 24, 0, 16, 16, 24));
+                elements.add(manaPodPlane(8, 10 + stemLift, 0, 8, 16 + stemLift, 16, "west", "east", 0, 16, 16, 24, 0, 16, 16, 24));
+            }
+            if (stage == 0) {
+                elements.add(manaPodBox(7, 12 + stemLift, 7, 9, 14 + stemLift, 9, 8, 4, 12, 8, 8, 0, 12, 4));
+            } else if (stage == 1) {
+                elements.add(manaPodBox(6, 6 + stemLift, 6, 10, 10 + stemLift, 10, 8, 4, 12, 8, 8, 0, 12, 4));
+            } else {
+                elements.add(manaPodBox(4, 3.2F + stemLift, 4, 12, 11.2F + stemLift, 12, 0, 8, 8, 16, 0, 0, 8, 8));
+                elements.add(manaPodBox(5, 2.2F + stemLift, 5, 11, 4.2F + stemLift, 11, 0, 14, 8, 16, 1, 1, 7, 7));
+                elements.add(manaPodBox(5, 10.2F + stemLift, 5, 11, 12.2F + stemLift, 11, 0, 8, 8, 10, 1, 1, 7, 7));
+            }
+            root.add("elements", elements);
+            return root;
+        };
+    }
+
+    private static JsonObject manaPodPlane(float fromX, float fromY, float fromZ, float toX, float toY, float toZ, String faceA, String faceB, float au1, float av1, float au2, float av2, float bu1, float bv1, float bu2, float bv2) {
+        JsonObject plane = new JsonObject();
+        plane.add("from", manaPodCoords(fromX, fromY, fromZ));
+        plane.add("to", manaPodCoords(toX, toY, toZ));
+        plane.addProperty("shade", false);
+        JsonObject faces = new JsonObject();
+        faces.add(faceA, manaPodFace("#stem", au1, av1, au2, av2, false));
+        faces.add(faceB, manaPodFace("#stem", bu1, bv1, bu2, bv2, false));
+        plane.add("faces", faces);
+        return plane;
+    }
+
+    private static JsonObject manaPodBox(float fromX, float fromY, float fromZ, float toX, float toY, float toZ, float sideU1, float sideV1, float sideU2, float sideV2, float capU1, float capV1, float capU2, float capV2) {
+        JsonObject box = new JsonObject();
+        box.add("from", manaPodCoords(fromX, fromY, fromZ));
+        box.add("to", manaPodCoords(toX, toY, toZ));
+        JsonObject faces = new JsonObject();
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            faces.add(direction.getSerializedName(), manaPodFace("#bean", sideU1, sideV1, sideU2, sideV2, true));
+        }
+        faces.add("up", manaPodFace("#bean", capU1, capV1, capU2, capV2, true));
+        faces.add("down", manaPodFace("#bean", capU1, capV1, capU2, capV2, true));
+        box.add("faces", faces);
+        return box;
+    }
+
+    private static JsonObject manaPodFace(String texture, float u1, float v1, float u2, float v2, boolean tint) {
+        JsonObject face = new JsonObject();
+        JsonArray uv = new JsonArray();
+        uv.add(u1 / 2);
+        uv.add(v1 / 2);
+        uv.add(u2 / 2);
+        uv.add(v2 / 2);
+        face.add("uv", uv);
+        face.addProperty("texture", texture);
+        if (tint) {
+            face.addProperty("tintindex", 0);
+        }
+        return face;
+    }
+
+    private static JsonArray manaPodCoords(float x, float y, float z) {
+        JsonArray coords = new JsonArray();
+        coords.add(x);
+        coords.add(y);
+        coords.add(z);
+        return coords;
     }
 
     private void pottedPlant(BlockModelGenerators blockModels, Block pot, Block plant) {

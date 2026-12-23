@@ -8,13 +8,20 @@ public final class ThaumaturgeCommonConfig {
     public static final ModConfigSpec.BooleanValue WUSS_MODE;
     public static final ModConfigSpec.DoubleValue TAINT_SPREAD_RATE;
     public static final ModConfigSpec.IntValue TAINT_SPREAD_AREA;
-    public static final ModConfigSpec.IntValue TAINT_FRONTIER_RATE;
+    public static final ModConfigSpec.IntValue TAINT_FEED_RADIUS;
+    public static final ModConfigSpec.DoubleValue TAINT_FEED_RATE;
+    public static final ModConfigSpec.DoubleValue TAINT_RESERVE_CAP;
+    public static final ModConfigSpec.DoubleValue TAINT_GROWTH_COST;
+    public static final ModConfigSpec.DoubleValue TAINT_CHILD_SEED_COST;
+    public static final ModConfigSpec.IntValue TAINT_STARVE_TICKS;
+    public static final ModConfigSpec.DoubleValue TAINTED_LANDS_STARTING_FLUX;
     public static final ModConfigSpec.BooleanValue TAINT_FROM_FLUX;
     public static final ModConfigSpec.BooleanValue PHYSICAL_FLUX_AURA_FLOOR;
     public static final ModConfigSpec.BooleanValue PHYSICAL_FLUX_TAINT_OUTBREAKS;
     public static final ModConfigSpec.BooleanValue FLUX_PRESSURE_EVENTS;
     public static final ModConfigSpec.DoubleValue ENERGIZED_NODE_VIS_PER_POINT;
     public static final ModConfigSpec.IntValue CRIMSON_PORTAL_RARITY;
+    public static final ModConfigSpec.DoubleValue CRIMSON_PATROL_CHANCE;
     public static final ModConfigSpec.DoubleValue WILD_NODE_CHANCE;
     public static final ModConfigSpec.DoubleValue MAGICAL_NODE_CHANCE;
     public static final ModConfigSpec.DoubleValue EERIE_NODE_CHANCE;
@@ -72,23 +79,33 @@ public final class ThaumaturgeCommonConfig {
     static {
         ModConfigSpec.Builder spec = new ModConfigSpec.Builder();
         spec.push("world");
-        WUSS_MODE = flag(spec, "wussMode", false, "Turn off warp gain and warp events, flux rifts and flux events, and all taint growth and spread, including tainted nodes and taint worldgen.");
-        TAINT_SPREAD_RATE = percent(spec, "taintSpreadRate", PERCENT_MAX,
-                "Percent chance that each natural taint growth attempt goes ahead. 100 is full speed and 0 stops natural spread. Growth forced by nodes and other sources ignores this.");
+        WUSS_MODE = flag(spec, "wussMode", false, "Setting this to true disables Warp, Taint spread and similar mechanics. You wuss.");
+        TAINT_SPREAD_RATE = percent(spec, "taintSpreadRate", PERCENT_MAX, "The % chance of taint fibres spreading on a block tick. Setting this to 0 will effectively stop taint fibre spread.");
         TAINT_SPREAD_AREA = whole(spec, "taintSpreadArea", 32, 1, 128,
-                "Radius in blocks around each taint seed inside which taint is sustained. Taint outside this radius and outside tainted biomes decays over time.");
-        TAINT_FRONTIER_RATE = whole(spec, "taintFrontierRate", 200, 0, 100000,
-                "How quickly the Tainted Lands biome spreads outward, Thaumcraft 4 style. Fibrous taint tries to take over a neighbouring column with a chance of 1 in (taintFrontierRate * 5) per random tick, and only with at least two adjacent taint blocks. Higher is slower. 0 stops the biome from spreading while existing taint stays active.");
-        TAINT_FROM_FLUX = flag(spec, "taintFromFlux", true, "Whether deep, exposed Flux Goo can fester into Fibrous Taint and Tainted Lands, as in Thaumcraft 4.");
+                "The range in blocks that a taint origin (a taint seed or a tainted node) claims. Taint outside the range of every living origin decays, except inside naturally generated Tainted Lands.");
+        TAINT_FEED_RADIUS = whole(spec, "taintFeedRadius", 2, 0, 8, "How many chunks around itself a taint origin can eat flux from.");
+        TAINT_FEED_RATE = decimal(spec, "taintFeedRate", 5.0, 0.0, 1000.0, "Flux a taint origin eats from the aura each second.");
+        TAINT_RESERVE_CAP = decimal(spec, "taintReserveCap", 100.0, 1.0, 100000.0, "Most flux a taint origin can store for growth.");
+        TAINT_GROWTH_COST = decimal(spec, "taintGrowthCost", 1.0, 0.0, 1000.0,
+                "Stored flux a taint origin spends for each block of taint it grows. A chunk polluted up to its base aura pays for roughly one chunk of taint at the default.");
+        TAINT_CHILD_SEED_COST = decimal(spec, "taintChildSeedCost", 25.0, 0.0, 100000.0, "Stored flux a well fed taint origin spends to sprout a new taint seed at the edge of its range.");
+        TAINT_STARVE_TICKS = whole(spec, "taintStarveTicks", 12000, 20, 1000000,
+                "Ticks a taint seed survives with nothing to eat before it withers away. A tainted node inside an Ethereal Bloom's range is purified after the same time.");
+        TAINTED_LANDS_STARTING_FLUX = decimal(spec, "taintedLandsStartingFlux", 1.0, 0.0, 10.0,
+                "Flux a freshly generated Tainted Lands chunk starts with, as a multiple of its base aura. The tainted nodes and seeds there feed on it. 0 leaves Tainted Lands dormant until flux reaches them.");
+        TAINT_FROM_FLUX = flag(spec, "taintFromFlux", true, "Whether deep, exposed Flux Goo can fester into a taint seed.");
         PHYSICAL_FLUX_AURA_FLOOR = flag(spec, "physicalFluxAuraFloor", true,
                 "Whether physical Flux Goo and Flux Gas keep a capped minimum of Aura Flux in their chunk. Turning this off leaves the goo and gas and their direct effects in place.");
         PHYSICAL_FLUX_TAINT_OUTBREAKS = flag(spec, "physicalFluxTaintOutbreaks", true,
-                "Whether a large build-up of physical Flux Goo and Flux Gas in one area can start a Tainted Lands outbreak on its own, apart from single deep goo blocks festering. Has no effect while taintFromFlux is off.");
+                "Whether a large build-up of physical Flux Goo and Flux Gas in one area can sprout a taint seed on its own, apart from single deep goo blocks festering. Has no effect while taintFromFlux is off.");
         FLUX_PRESSURE_EVENTS = flag(spec, "fluxPressureEvents", true,
                 "Whether high Aura Flux can trigger the Thaumcraft 5 style flux pressure events alongside Flux Rifts. Turning this off does not disable Flux Rifts.");
         ENERGIZED_NODE_VIS_PER_POINT = decimal(spec, "energizedNodeVisPerPoint", 6.0, 0.0, PERCENT_MAX,
                 "Raw vis an energized node drains from the chunk aura to restore one aspect point. Normal nodes refine at 3.0 per point; higher values make energized nodes more wasteful. 0 makes their refill free.");
-        CRIMSON_PORTAL_RARITY = whole(spec, "crimsonPortalRarity", 500, 0, 1000000, "Average number of chunks per wild lesser crimson portal. Higher is rarer. 0 disables wild portals entirely.");
+        CRIMSON_PORTAL_RARITY = whole(spec, "crimsonPortalRarity", 0, 0, 1000000,
+                "Average number of chunks per wild lesser crimson portal placed at world generation. Higher is rarer. 0, the default, disables them; crimson ranger patrols open portals instead.");
+        CRIMSON_PATROL_CHANCE = percent(spec, "crimsonPatrolChance", 10.0,
+                "Chance from 0 to 100 that a crimson ranger patrol spawns near a random overworld player at each daytime attempt, about every 10 minutes from day 5 on. 0 disables patrols.");
         spec.push("nodes");
         WILD_NODE_CHANCE = percent(spec, "wildSpawnChance", NODE_SPAWN_DEFAULT,
                 "Chance from 0 to 100 for a wild node placement attempt in each Overworld chunk. The default is about one attempt per 36 chunks. 0 disables this source.");
@@ -131,8 +148,7 @@ public final class ThaumaturgeCommonConfig {
         SHIELD_WAIT = whole(spec, "shieldWait", 80, 0, TICKS_MAX, "Ticks runic shielding waits before recharging after being fully depleted.");
         SHIELD_COST = percent(spec, "shieldCost", 1.0, "Vis drained from the local aura per point of runic shielding recharged. 0 makes recharging free.");
         ALLOW_CHAMPION_MOBS = flag(spec, "allowChampionMobs", true, "Setting this to false will disable spawning champion mobs.");
-        NO_SLEEP = flag(spec, "noSleep", false,
-                "Give the dream journal as soon as an essentia crystal is first picked up, instead of after the player next wakes from sleep. For servers where players cannot sleep.");
+        NO_SLEEP = flag(spec, "noSleep", false, "Setting this to true will make you get the recipe book for salis mundus without having to sleep first.");
         spec.pop();
 
         spec.push("sounds");
@@ -140,7 +156,7 @@ public final class ThaumaturgeCommonConfig {
         spec.pop();
 
         spec.push("golems");
-        SHOW_GOLEM_EMOTES = flag(spec, "showGolemEmotes", true, "Show the particles golems give off when they take, finish or fail a task, change orders or rank up, and play the rank up sound.");
+        SHOW_GOLEM_EMOTES = flag(spec, "showGolemEmotes", true, "Will golems display emote particles if they receive orders or encounter problems.");
         spec.pop();
 
         spec.push("fluxScrubber");

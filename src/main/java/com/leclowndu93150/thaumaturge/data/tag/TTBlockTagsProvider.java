@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.data.tag;
 
+import net.minecraft.tags.TagEntry;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.decor.BlockCandleHolder;
 import com.leclowndu93150.thaumaturge.data.labyrinth.LabyrinthBlocks;
@@ -26,6 +27,10 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
         tag(BlockTags.DIRT).add(TTBlocks.GRASS_AMBIENT.get());
+        tag(TTBlockTags.DT_BRANCHES_THAT_BURN).add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_BRANCH)).add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_BRANCH));
+        tag(TTBlockTags.DT_STRIPPED_BRANCHES_THAT_BURN).add(TagEntry.optionalElement(TTIds.DT_STRIPPED_SILVERWOOD_BRANCH)).add(TagEntry.optionalElement(TTIds.DT_STRIPPED_GREATWOOD_BRANCH));
+        tag(TTBlockTags.DT_LEAVES).add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_LEAVES)).add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_LEAVES));
+        tag(TTBlockTags.DT_SAPLINGS).add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_SAPLING)).add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_SAPLING));
         tag(TTBlockTags.MAGICAL_CAVE_GROUND_REPLACEABLE).addTag(BlockTags.BASE_STONE_OVERWORLD).addTag(BlockTags.DIRT).addTag(BlockTags.LUSH_GROUND_REPLACEABLE);
         tag(BlockTags.FLOWER_POTS).add(TTBlocks.POTTED_SAPLING_GREATWOOD.get()).add(TTBlocks.POTTED_SAPLING_SILVERWOOD.get()).add(TTBlocks.POTTED_SHIMMERLEAF.get())
                 .add(TTBlocks.POTTED_CINDERPEARL.get()).add(TTBlocks.POTTED_VISHROOM.get());
@@ -55,6 +60,8 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
         tag(TTBlockTags.TAINT_CONVERTIBLE_CRUST).add(Blocks.RED_MUSHROOM_BLOCK).add(Blocks.BROWN_MUSHROOM_BLOCK).add(Blocks.MUSHROOM_STEM).add(Blocks.PUMPKIN).add(Blocks.CARVED_PUMPKIN)
                 .add(Blocks.JACK_O_LANTERN).add(Blocks.MELON).add(Blocks.CACTUS).add(Blocks.SPONGE).add(Blocks.WET_SPONGE).addTag(BlockTags.CORAL_BLOCKS).addTag(BlockTags.PLANKS);
         tag(TTBlockTags.TAINT_CONVERSION_IMMUNE);
+        tag(TTBlockTags.TAINT_BLOCKS).add(TTBlocks.TAINT_ROCK.get()).add(TTBlocks.TAINT_SOIL.get()).add(TTBlocks.TAINT_CRUST.get()).add(TTBlocks.TAINT_GEYSER.get()).add(TTBlocks.TAINT_LOG.get())
+                .add(TTBlocks.TAINT_FEATURE.get()).add(TTBlocks.TAINT_FIBRE.get()).add(TTBlocks.TAINT_SPORE_STALK.get());
         tag(TTBlockTags.WARDABLE_NON_SOLID).add(TTBlocks.WARDED_GLASS.get()).add(TTBlocks.ARCANE_DOOR.get()).add(TTBlocks.ARCANE_PRESSURE_PLATE.get());
         tag(TTBlockTags.ARCANE_LOCKS).add(TTBlocks.ARCANE_DOOR.get()).add(TTBlocks.ARCANE_PRESSURE_PLATE.get());
         tag(BlockTags.DOORS).add(TTBlocks.ARCANE_DOOR.get());
@@ -199,10 +206,13 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
         tag(TTBlockTags.PORTABLE_HOLE_BLACKLIST);
 
         tag(TTBlockTags.STORAGE_BLOCKS_AMBER).add(TTBlocks.AMBER_BLOCK.get());
+        tag(TTBlockTags.STORAGE_BLOCKS_FLESH).add(TTBlocks.FLESH_BLOCK.get());
+        tag(TTBlockTags.STORAGE_BLOCKS_TALLOW).add(TTBlocks.TALLOW_BLOCK.get());
         tag(TTBlockTags.STORAGE_BLOCKS_BRASS).add(TTBlocks.METAL_BRASS_BLOCK.get());
         tag(TTBlockTags.STORAGE_BLOCKS_THAUMIUM).add(TTBlocks.METAL_THAUMIUM_BLOCK.get());
         tag(TTBlockTags.STORAGE_BLOCKS_VOID_METAL).add(TTBlocks.METAL_VOID_BLOCK.get());
-        tag(Tags.Blocks.STORAGE_BLOCKS).addTags(TTBlockTags.STORAGE_BLOCKS_AMBER, TTBlockTags.STORAGE_BLOCKS_BRASS, TTBlockTags.STORAGE_BLOCKS_THAUMIUM, TTBlockTags.STORAGE_BLOCKS_VOID_METAL);
+        tag(Tags.Blocks.STORAGE_BLOCKS).addTags(TTBlockTags.STORAGE_BLOCKS_AMBER, TTBlockTags.STORAGE_BLOCKS_BRASS, TTBlockTags.STORAGE_BLOCKS_THAUMIUM, TTBlockTags.STORAGE_BLOCKS_VOID_METAL,
+                TTBlockTags.STORAGE_BLOCKS_FLESH, TTBlockTags.STORAGE_BLOCKS_TALLOW);
 
         tag(TTBlockTags.GREATWOOD_LOGS).add(TTBlocks.LOG_GREATWOOD.get(), TTBlocks.WOOD_GREATWOOD.get(), TTBlocks.STRIPPED_LOG_GREATWOOD.get(), TTBlocks.STRIPPED_WOOD_GREATWOOD.get());
         tag(TTBlockTags.SILVERWOOD_LOGS).add(TTBlocks.LOG_SILVERWOOD.get(), TTBlocks.SILVERWOOD_NODE_LOG.get(), TTBlocks.WOOD_SILVERWOOD.get(), TTBlocks.STRIPPED_LOG_SILVERWOOD.get(),

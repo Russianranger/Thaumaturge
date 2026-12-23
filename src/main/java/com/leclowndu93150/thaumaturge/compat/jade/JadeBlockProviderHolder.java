@@ -7,10 +7,12 @@ import com.leclowndu93150.thaumaturge.content.crucible.BlockEntityCrucible;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityEverfullUrn;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityVoidSiphon;
 import com.leclowndu93150.thaumaturge.content.device.fluxscrubber.BlockEntityFluxScrubber;
+import com.leclowndu93150.thaumaturge.content.device.sprayer.BlockEntityPotionSprayer;
 import com.leclowndu93150.thaumaturge.content.essentia.BlockEntityCentrifuge;
 import com.leclowndu93150.thaumaturge.content.essentia.advancedfurnace.BlockEntityAdvancedAlchemicalFurnace;
 import com.leclowndu93150.thaumaturge.content.essentia.crystalizer.BlockEntityEssentiaCrystalizer;
-import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockEntityJar;
+import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
+import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockEntityJarBrain;
 import com.leclowndu93150.thaumaturge.content.essentia.reservoir.BlockEntityEssentiaReservoir;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntitySmelter;
@@ -35,7 +37,7 @@ import org.jspecify.annotations.Nullable;
 import snownee.jade.api.BlockAccessor;
 
 final class JadeBlockProviderHolder {
-    static final List<JadeBlockHandler<?>> HANDLERS = List.of(new JadeBlockHandler<>(BlockEntityJar.class, JadeConfig.JARS, JadeEssentiaDetails::jar),
+    static final List<JadeBlockHandler<?>> HANDLERS = List.of(new JadeBlockHandler<>(AbstractBlockEntityJar.class, JadeConfig.JARS, JadeEssentiaDetails::jar),
             new JadeBlockHandler<>(BlockEntityTubeBuffer.class, JadeConfig.BUFFERS, JadeEssentiaDetails::buffer),
             new JadeBlockHandler<>(BlockEntityTubeValve.class, JadeConfig.VALVES, JadeEssentiaDetails::valve),
             new JadeBlockHandler<>(BlockEntityTubeFilter.class, JadeConfig.FILTER_TUBES, JadeEssentiaDetails::filterTube),
@@ -48,6 +50,7 @@ final class JadeBlockProviderHolder {
             new JadeBlockHandler<>(BlockEntityCentrifuge.class, JadeConfig.CENTRIFUGES, JadeEssentiaDetails::centrifuge),
             new JadeBlockHandler<>(BlockEntityEssentiaCrystalizer.class, JadeConfig.CRYSTALIZERS, JadeEssentiaDetails::crystalizer),
             new JadeBlockHandler<>(BlockEntityEssentiaReservoir.class, JadeConfig.RESERVOIRS, JadeEssentiaDetails::reservoir),
+            new JadeBlockHandler<>(BlockEntityJarBrain.class, JadeConfig.BRAIN_JARS, JadeEssentiaDetails::brainJar),
             new JadeBlockHandler<>(BlockEntityFluxScrubber.class, JadeConfig.FLUX_SCRUBBERS, JadeMachineDetails::fluxScrubber),
             new JadeBlockHandler<>(BlockEntityVisRelay.class, JadeConfig.VIS_RELAYS, JadeMachineDetails::relay),
             new JadeBlockHandler<>(BlockEntityNodeTransducer.class, JadeConfig.NODE_TRANSDUCERS, JadeMachineDetails::transducer),
@@ -57,6 +60,7 @@ final class JadeBlockProviderHolder {
             new JadeBlockHandler<>(BlockEntityVoidSiphon.class, JadeConfig.VOID_SIPHONS, JadeMachineDetails::siphon),
             new JadeBlockHandler<>(BlockEntityDeconstructionTable.class, JadeConfig.DECONSTRUCTION_TABLES, JadeMachineDetails::deconstruction),
             new JadeBlockHandler<>(BlockEntitySpa.class, JadeConfig.SPAS, JadeMachineDetails::spa),
+            new JadeBlockHandler<>(BlockEntityPotionSprayer.class, JadeConfig.POTION_SPRAYERS, JadeMachineDetails::potionSprayer),
             new JadeBlockHandler<>(BlockEntityEverfullUrn.class, JadeConfig.EVERFULL_URNS, (urn, data) -> data.hideFluid()),
             new JadeBlockHandler<>(BlockEntityInfernalFurnace.class, JadeConfig.INFERNAL_FURNACES, JadeMachineDetails::furnace),
             new JadeBlockHandler<>(BlockEntityFocalManipulator.class, JadeConfig.FOCAL_MANIPULATORS, JadeMachineDetails::focal));

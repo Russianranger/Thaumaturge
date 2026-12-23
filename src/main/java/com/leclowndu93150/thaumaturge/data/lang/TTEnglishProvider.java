@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.golems.GolemTrait;
 import com.leclowndu93150.thaumaturge.api.golems.parts.GolemMaterial;
 import com.leclowndu93150.thaumaturge.api.golems.parts.GolemPart;
 import com.leclowndu93150.thaumaturge.data.labyrinth.LabyrinthEncounterBootstrap;
+import com.leclowndu93150.thaumaturge.data.trim.TTTrimBootstrap;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -96,14 +97,6 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("gui.thaumaturge.thaumonomicon.search", "Search");
         add("treePack.thaumaturge.name", "Thaumaturge");
         add("pack.thaumaturge.dynamic_trees", "Thaumaturge Dynamic Trees");
-        add("block.thaumaturge.greatwood_branch", "Greatwood Tree");
-        add("item.thaumaturge.greatwood_branch", "Greatwood Tree");
-        add("item.thaumaturge.greatwood_seed", "Greatwood Seed");
-        add("species.thaumaturge.greatwood", "Greatwood");
-        add("block.thaumaturge.silverwood_branch", "Silverwood Tree");
-        add("item.thaumaturge.silverwood_branch", "Silverwood Tree");
-        add("item.thaumaturge.silverwood_seed", "Silverwood Seed");
-        add("species.thaumaturge.silverwood", "Silverwood");
         add("gui.thaumaturge.thaumonomicon.search_more", "...too many results found. Refine your search");
         add("gui.thaumaturge.research_table.no_ink.0", "You have run out of ink!");
         add("gui.thaumaturge.research_table.no_ink.1", "Refill your scribing tools.");
@@ -135,6 +128,15 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("gui.thaumaturge.recipe_type.arcane", "Arcane Workbench");
         add("gui.thaumaturge.recipe_type.arcane_shapeless", "Arcane Workbench (Shapeless)");
         add("gui.thaumaturge.recipe_type.crucible", "Crucible");
+        add("gui.thaumaturge.recipe_type.smithing", "Smithing Table");
+        add("trim_material.thaumaturge.brass", "Brass Material");
+        add("trim_material.thaumaturge.thaumium", "Thaumium Material");
+        add("trim_material.thaumaturge.void_metal", "Void Metal Material");
+        add(TTTrimBootstrap.CRYSTAL_DESCRIPTION_KEY, "Vis Crystal Material");
+        add("trim_pattern.thaumaturge.arcane", "Arcane Armor Trim");
+        add("trim_pattern.thaumaturge.occult", "Occult Armor Trim");
+        add("item.thaumaturge.arcane_armor_trim_smithing_template", "Arcane Armor Trim");
+        add("item.thaumaturge.occult_armor_trim_smithing_template", "Occult Armor Trim");
         add("gui.thaumaturge.recipe_type.infusion", "Arcane Infusion");
         add("gui.thaumaturge.recipe_type.infusion_enchantment", "Infusion Enchantment");
         add("tooltip.thaumaturge.charge", "Vis: %s / %s");
@@ -158,7 +160,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("tooltip.thaumaturge.research_note.use", "Right-click to learn this theory");
         add("message.thaumaturge.research_note.learned", "You have completed your research on %s!");
         add("message.thaumaturge.research_note.missing_tools", "Writing a research note takes scribing tools with ink and a sheet of paper");
-        add("message.thaumaturge.research.aspect_discovered", "New aspect learned: %s");
+        add("message.thaumaturge.research.aspect_discovered", "You have discovered the aspect %s!");
         add("message.thaumaturge.research.discovery_error", "To understand this you need to study %1$s.");
         add("gui.thaumaturge.thaumonomicon.research_cost", "Required research points:");
         add("gui.thaumaturge.research_table.copy", "Duplicate these research notes");
@@ -166,6 +168,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("gui.thaumaturge.research_table.combine", "Combine the two aspects into their compound");
         add("gui.thaumaturge.research_table.helper", "Aspect combination reference");
         add("message.thaumaturge.device.not_understood", "You do not yet understand how this device works.");
+        add("message.thaumaturge.infusion.research_locked", "This infusion needs the research \"%s\" first.");
         add("gui.thaumaturge.research_table.select", "Drag an aspect here to combine it");
         add("gui.thaumaturge.research_table.page_prev", "Previous page");
         add("gui.thaumaturge.research_table.page_next", "Next page");
@@ -227,6 +230,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("block.thaumaturge.smelter_vent", "Auxiliary Venting Port");
         add("block.thaumaturge.jar_normal", "Warded Jar");
         add("block.thaumaturge.jar_void", "Void Jar");
+        add("block.thaumaturge.jar_creative", "Creative Jar");
         add("item.thaumaturge.thaumonomicon", "Thaumonomicon");
         add("item.thaumaturge.thaumonomicon_cheat", "Cheater's Thaumonomicon");
         add("item.thaumaturge.thaumonomicon_sharing", "Thaumonomicon of Sharing");
@@ -265,6 +269,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("block.thaumaturge.liquid_death", "Liquid Death");
         add("fluid_type.thaumaturge.liquid_death", "Liquid Death");
         add("item.thaumaturge.liquid_death_bucket", "Liquid Death Bucket");
+        add("item.thaumaturge.flux_goo_bucket", "Flux Goo Bucket");
         add("item.thaumaturge.purifying_bucket", "Bucket of Purifying Fluid");
         add("gui.thaumaturge.spa.mix.true", "Mix with ingredient");
         add("gui.thaumaturge.spa.mix.false", "Use just the fluid");
@@ -398,6 +403,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         langBaubles();
         langCStone();
         langDTrees();
+        langDynamicTrees();
         langEPlants();
         langMAuraHud();
         langHContainers();
@@ -557,6 +563,23 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("block.thaumaturge.plank_silverwood", "Silverwood Planks");
     }
 
+    private void langDynamicTrees() {
+        add("block.thaumaturge.greatwood_branch", "Greatwood Tree");
+        add("block.thaumaturge.silverwood_branch", "Silverwood Tree");
+        add("block.thaumaturge.stripped_greatwood_branch", "Stripped Greatwood Tree");
+        add("block.thaumaturge.stripped_silverwood_branch", "Stripped Silverwood Tree");
+        add("block.thaumaturge.greatwood_leaves", "Greatwood Leaves");
+        add("block.thaumaturge.silverwood_leaves", "Silverwood Leaves");
+        add("block.thaumaturge.greatwood_sapling", "Greatwood Sapling");
+        add("block.thaumaturge.silverwood_sapling", "Silverwood Sapling");
+        add("item.thaumaturge.greatwood_branch", "Greatwood Tree");
+        add("item.thaumaturge.silverwood_branch", "Silverwood Tree");
+        add("item.thaumaturge.greatwood_seed", "Greatwood Seed");
+        add("item.thaumaturge.silverwood_seed", "Silverwood Seed");
+        add("species.thaumaturge.greatwood", "Greatwood");
+        add("species.thaumaturge.silverwood", "Silverwood");
+    }
+
     private void langEPlants() {
 
         add("block.thaumaturge.shimmerleaf", "Shimmerleaf");
@@ -641,6 +664,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("entity.thaumaturge.bottle_taint", "Bottle of Tainted Goo");
         add("item.thaumaturge.bottle_taint", "Bottle of Taint");
         add("item.thaumaturge.tainted_goo", "Tainted Goo");
+        add("item.thaumaturge.tainted_egg", "Tainted Egg");
+        add("entity.thaumaturge.tainted_egg", "Tainted Egg");
         add("item.thaumaturge.taint_tendril", "Taint Tendril");
         add("entity.thaumaturge.wisp", "Wisp");
         add("entity.thaumaturge.brainy_zombie", "Angry Zombie");
@@ -831,6 +856,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("commands.thaumaturge.labyrinth.info.encounter", "Encounter %s (forced %s): %s bound, %s defeated, scaled for %s; boss hall %s to %s");
         add("commands.thaumaturge.labyrinth.retire.success", "Retired labyrinth %s");
         add("commands.thaumaturge.labyrinth.restamp.success", "Queued %s loaded chunks of labyrinth %s for rebuilding");
+        add("commands.thaumaturge.labyrinth.regenerate.success", "Rebuilt labyrinth %s with a new layout, generation %s");
+        add("commands.thaumaturge.labyrinth.regenerate.failed", "The labyrinth could not be rebuilt. Check the server log.");
         add("commands.thaumaturge.labyrinth.portal.success", "Opened a portal into labyrinth %s at %s");
         add("commands.thaumaturge.labyrinth.phase.success", "Labyrinth %s is now %s");
         add("commands.thaumaturge.labyrinth.phase.unknown", "Unknown phase %s");
@@ -938,6 +965,9 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("item.thaumaturge.thaumium_legs", "Thaumium Greaves");
         add("item.thaumaturge.thaumium_boots", "Thaumium Boots");
         add("item.thaumaturge.void_sword", "Void Sword");
+        add("item.thaumaturge.thaumium_shield", "Thaumium Shield");
+        add("item.thaumaturge.mirror_shield", "Mirror Shield");
+        add("item.thaumaturge.void_shield", "Void Shield");
         add("item.thaumaturge.void_pickaxe", "Void Pickaxe");
         add("item.thaumaturge.void_axe", "Void Axe");
         add("item.thaumaturge.void_shovel", "Void Shovel");
@@ -1062,8 +1092,9 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("message.thaumaturge.salis_mundus.no_research", "The dust sparkles with promise, but you lack the knowledge to direct it");
         add("message.thaumaturge.arcane_workbench.staff", "A staff is too unwieldy to use at the workbench");
         add("tooltip.thaumaturge.wand.capacity", "Capacity %s");
-        add("tooltip.thaumaturge.wand.cost", "Vis cost %s%%");
-        add("tooltip.thaumaturge.wand.cost.except", "Vis cost %1$s%% (%2$s)");
+        add("tooltip.thaumaturge.wand.discount", "Vis discount: %s%%");
+        add("tooltip.thaumaturge.wand.discount.aspects", "Vis discount: %s");
+        add("tooltip.thaumaturge.wand.discount.aspect", "%1$s: %2$s%%");
         add("item.thaumaturge.wand_cap_iron", "Iron Cap");
         add("item.thaumaturge.wand_cap_copper", "Copper Cap");
         add("item.thaumaturge.wand_cap_gold", "Gold Cap");
@@ -1198,7 +1229,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("message.thaumaturge.arcane_key_wrong_lock", "This key is bound to another lock");
         add("message.thaumaturge.arcane_key_already_bound", "This key is already bound to this lock");
         add("message.thaumaturge.arcane_key_already_access", "You already have access to this lock");
-        add("message.thaumaturge.arcane_key_granted_iron", "Lock access granted: you can open it from now on");
+        add("message.thaumaturge.arcane_key_granted_iron", "You can now open this lock");
         add("message.thaumaturge.arcane_key_granted_gold", "You can now open this lock and grant Iron Key access");
         add("message.thaumaturge.arcane_pressure_plate_mode.0", "Arcane pressure plate: everyone");
         add("message.thaumaturge.arcane_pressure_plate_mode.1", "Arcane pressure plate: owner and keys");
@@ -1212,6 +1243,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("block.thaumaturge.placeholder_anvil", "Anvil");
         add("block.thaumaturge.placeholder_table", "Stone Table");
         add("entity.thaumaturge.golem", "Thaumaturge Golem");
+        add("entity.thaumaturge.golem.material", "%s Golem");
         add("entity.thaumaturge.golem_dart", "Golem Dart");
         add("message.thaumaturge.golem.follow", "I'm coming, Master!");
         add("message.thaumaturge.golem.stay", "I will stay here, Master.");
@@ -1349,8 +1381,6 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("tooltip.thaumaturge.focus.with_settings", "%s [%s]");
         add("tooltip.thaumaturge.focus.setting", "%s %s");
         add("tooltip.thaumaturge.list", "%s, %s");
-        add("tooltip.thaumaturge.wand.cost.group", "%s %s%%");
-        add("tooltip.thaumaturge.wand.cost.groups", "%s; %s");
         add("tooltip.thaumaturge.golem.rank", "%s %s");
         add("tooltip.thaumaturge.golem.rank_progress", "%s %s");
         add("tooltip.thaumaturge.golem.xp", "(%s/%s)");
@@ -1459,6 +1489,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("entity.thaumaturge.eldritch_guardian", "Eldritch Guardian");
         add("entity.thaumaturge.cultist_knight", "Crimson Knight");
         add("entity.thaumaturge.cultist_cleric", "Crimson Cleric");
+        add("entity.thaumaturge.cultist_ranger", "Crimson Ranger");
+        add("entity.thaumaturge.cultist_ranger_captain", "Crimson Ranger Captain");
         add("entity.thaumaturge.cultist_portal_lesser", "Lesser Crimson Portal");
         add("entity.thaumaturge.eldritch_orb", "Eldritch Orb");
         add("entity.thaumaturge.golem_orb", "Arcane Orb");
@@ -1468,6 +1500,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("item.thaumaturge.eldritch_guardian_spawn_egg", "Eldritch Guardian Spawn Egg");
         add("item.thaumaturge.cultist_knight_spawn_egg", "Crimson Knight Spawn Egg");
         add("item.thaumaturge.cultist_cleric_spawn_egg", "Crimson Cleric Spawn Egg");
+        add("item.thaumaturge.cultist_ranger_spawn_egg", "Crimson Ranger Spawn Egg");
+        add("item.thaumaturge.cultist_ranger_captain_spawn_egg", "Crimson Ranger Captain Spawn Egg");
         add("item.thaumaturge.cultist_portal_lesser_spawn_egg", "Lesser Crimson Portal Spawn Egg");
         add("item.thaumaturge.cultist_leader_spawn_egg", "Cultist Leader Spawn Egg");
         add("item.thaumaturge.cultist_portal_greater_spawn_egg", "Greater Crimson Portal Spawn Egg");
@@ -1483,6 +1517,12 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("item.thaumaturge.crimson_plate_helm", "Crimson Cult Helm");
         add("item.thaumaturge.crimson_plate_chest", "Crimson Cult Chestplate");
         add("item.thaumaturge.crimson_plate_legs", "Crimson Cult Greaves");
+        add("item.thaumaturge.crimson_ranger_helm", "Crimson Ranger Helm");
+        add("item.thaumaturge.crimson_ranger_chest", "Crimson Ranger Chestplate");
+        add("item.thaumaturge.crimson_ranger_legs", "Crimson Ranger Leggings");
+        add("item.thaumaturge.crimson_captain_helm", "Crimson Captain Helm");
+        add("item.thaumaturge.crimson_captain_chest", "Crimson Captain Chestplate");
+        add("filled_map.thaumaturge.cult", "Crimson Cult Map");
         add("tooltip.thaumaturge.crimson_blade.greater_sapping", "Greater Sapping");
         add("tooltip.thaumaturge.curio.read", "What knowledge does this hold?");
         add("message.thaumaturge.pech_wand.unfathomable", "You cannot fathom the workings of this yet.");
@@ -1510,6 +1550,15 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("mob_trait.thaumaturge.taint_blast", "Taint Blast");
         add("mob_trait.thaumaturge.taint_brood", "Taint Brood");
         add("mob_trait.thaumaturge.leaping", "Leaping");
+        add("mob_trait.thaumaturge.taint_shearing", "Taint Shearing");
+        add("mob_trait.thaumaturge.flux_milk", "Flux Milk");
+        add("mob_trait.thaumaturge.taint_laying", "Taint Laying");
+        add("mob_trait.thaumaturge.swarm_burst", "Swarm Burst");
+        add("mob_trait.thaumaturge.warping_strike", "Warping Strike");
+        add("mob_trait.thaumaturge.taint_arrows", "Taint Arrows");
+        add("mob_trait.thaumaturge.taint_brewing", "Taint Brewing");
+        add("mob_trait.thaumaturge.lifting_strike", "Lifting Strike");
+        add("mob_trait.thaumaturge.taintacle_lure", "Taintacle Lure");
         add("block.thaumaturge.loot_crate_common", "Common Crate");
         add("block.thaumaturge.loot_crate_uncommon", "Uncommon Crate");
         add("block.thaumaturge.loot_crate_rare", "Rare Crate");
@@ -1581,9 +1630,11 @@ public final class TTEnglishProvider extends LanguageProvider {
         addJadeMode("void_siphons", "Void Siphons");
         addJadeMode("deconstruction_tables", "Deconstruction Tables");
         addJadeMode("spas", "Arcane Spas");
+        addJadeMode("potion_sprayers", "Potion Sprayers");
         addJadeMode("everfull_urns", "Everfull Urns");
         addJadeMode("infernal_furnaces", "Infernal Furnaces");
         addJadeMode("focal_manipulators", "Focal Manipulators");
+        addJadeMode("brain_jars", "Brains in Jars");
         add("config.jade.thaumaturge", "Thaumcraft");
         add("config.jade.plugin_thaumaturge.display", "Thaumcraft Overlay Information");
         add("jade.thaumaturge.essentia.none", "Essentia: None");
@@ -1618,12 +1669,16 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("jade.thaumaturge.deconstruction.result", "Pending aspect: %s");
         add("jade.thaumaturge.spa.mix", "Mode: Mix bath salts");
         add("jade.thaumaturge.spa.water", "Mode: Dispense fluid");
+        add("jade.thaumaturge.spa.fluid", "Fluid: %s");
+        add("jade.thaumaturge.potion_sprayer.doses", "Stored doses: %s / %s");
+        add("jade.thaumaturge.potion_sprayer.potion", "Potion: %s");
         add("jade.thaumaturge.focal.vis", "Vis remaining: %s");
         add("jade.thaumaturge.focal.focus", "Focus: %s");
         add("jade.thaumaturge.focal.focus_inserted", "Focus inserted");
         add("jade.thaumaturge.focal.no_focus", "No focus inserted");
         add("jade.thaumaturge.relay.linked", "Linked");
         add("jade.thaumaturge.golem.xp", "Experience: %s / %s");
+        add("jade.thaumaturge.brain_jar.stored_xp", "Experience: %s / %s");
         add("jade.thaumaturge.aspect_amount", "%s x%s");
         add("jade.thaumaturge.aspect_separator", ", ");
         add("jade.thaumaturge.node.type.normal", "Aura Node");

@@ -8,6 +8,7 @@ import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.platform.DestFactor;
 import com.mojang.blaze3d.platform.SourceFactor;
+import com.mojang.blaze3d.shaders.UniformType;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -22,6 +23,7 @@ public final class TTRenderPipelines {
     private static final BlendFunction TC_ADDITIVE = new BlendFunction(SourceFactor.SRC_ALPHA, DestFactor.ONE);
     private static final Identifier FX_FRAGMENT = TTIds.rl("core/tc_fx");
     private static final float FX_ALPHA_TEST_THRESHOLD = 1.0F / 255.0F;
+    private static final float ENTITY_ALPHA_CUTOUT = 0.1F;
     private static final DepthStencilState TEST_NO_WRITE = new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false);
     private static final DepthStencilState ALWAYS_NO_WRITE = new DepthStencilState(CompareOp.ALWAYS_PASS, false);
 
@@ -61,9 +63,9 @@ public final class TTRenderPipelines {
     public static final RenderPipeline HOLE_SURFACE = RenderPipeline.builder(RIFT_SNIPPET).withLocation(TTIds.rl("pipeline/hole_surface")).withVertexShader(TTIds.rl("core/tc_ender"))
             .withFragmentShader(TTIds.rl("core/tc_ender")).withCull(false).build();
 
-    public static final RenderPipeline PORTAL_SURFACE = RenderPipeline.builder(RenderPipelines.END_PORTAL_SNIPPET).withLocation(TTIds.rl("pipeline/portal_surface"))
-            .withVertexShader(TTIds.rl("core/tc_portal")).withFragmentShader(TTIds.rl("core/tc_portal")).withVertexFormat(DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS).withCull(false)
-            .build();
+    public static final RenderPipeline PORTAL_SURFACE = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET).withLocation(TTIds.rl("pipeline/portal_surface"))
+            .withUniform("Globals", UniformType.UNIFORM_BUFFER).withVertexShader(TTIds.rl("core/tc_portal")).withFragmentShader(TTIds.rl("core/tc_portal"))
+            .withVertexFormat(DefaultVertexFormat.POSITION, VertexFormat.Mode.QUADS).withDepthStencilState(DepthStencilState.DEFAULT).withCull(false).build();
 
     public static final RenderPipeline SPARKLE_CULLED = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET).withLocation(TTIds.rl("pipeline/sparkle_culled"))
             .withVertexShader("core/rendertype_lightning").withFragmentShader("core/rendertype_lightning").withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
@@ -89,6 +91,10 @@ public final class TTRenderPipelines {
             .withSampler("Sampler0").withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT)).withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS)
             .withDepthStencilState(ALWAYS_NO_WRITE).withCull(false).build();
 
+    public static final RenderPipeline ENTITY_TRANSLUCENT_TEST_ONLY = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET).withLocation(TTIds.rl("pipeline/entity_translucent_test_only"))
+            .withShaderDefine("ALPHA_CUTOUT", ENTITY_ALPHA_CUTOUT).withShaderDefine("PER_FACE_LIGHTING").withSampler("Sampler1").withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+            .withCull(false).withDepthStencilState(TEST_NO_WRITE).build();
+
     public static final RenderPipeline GUI_TEXTURED_ADDITIVE = RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET).withLocation(TTIds.rl("pipeline/gui_textured_additive"))
             .withColorTargetState(new ColorTargetState(TC_ADDITIVE)).build();
 
@@ -111,6 +117,7 @@ public final class TTRenderPipelines {
         event.registerPipeline(ENTITY_TRANSLUCENT_FLAT);
         event.registerPipeline(ENTITY_ADDITIVE_EMISSIVE);
         event.registerPipeline(ENTITY_TRANSLUCENT_NO_DEPTH);
+        event.registerPipeline(ENTITY_TRANSLUCENT_TEST_ONLY);
     }
 
     private TTRenderPipelines() {}

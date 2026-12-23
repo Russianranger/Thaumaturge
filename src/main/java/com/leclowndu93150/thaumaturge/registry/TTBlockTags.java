@@ -30,6 +30,8 @@ public final class TTBlockTags {
     public static final TagKey<Block> STORAGE_BLOCKS_THAUMIUM = common("storage_blocks/thaumium");
     public static final TagKey<Block> STORAGE_BLOCKS_VOID_METAL = common("storage_blocks/void_metal");
     public static final TagKey<Block> STORAGE_BLOCKS_AMBER = common("storage_blocks/amber");
+    public static final TagKey<Block> STORAGE_BLOCKS_FLESH = common("storage_blocks/flesh");
+    public static final TagKey<Block> STORAGE_BLOCKS_TALLOW = common("storage_blocks/tallow");
 
     public static final TagKey<Block> INFUSION_STABILISERS = key("infusion_stabilisers");
 
@@ -56,7 +58,12 @@ public final class TTBlockTags {
     public static final TagKey<Block> TAINT_CONVERTIBLE_ROCK = key("taint_convertible/rock");
     public static final TagKey<Block> TAINT_CONVERTIBLE_CRUST = key("taint_convertible/crust");
     public static final TagKey<Block> TAINT_CONVERSION_IMMUNE = key("taint_conversion_immune");
+    public static final TagKey<Block> TAINT_BLOCKS = key("taint_blocks");
     public static final TagKey<Block> ARCANE_LOCKS = key("arcane_locks");
+    public static final TagKey<Block> DT_BRANCHES_THAT_BURN = dynamicTrees("branches_that_burn");
+    public static final TagKey<Block> DT_STRIPPED_BRANCHES_THAT_BURN = dynamicTrees("stripped_branches_that_burn");
+    public static final TagKey<Block> DT_LEAVES = dynamicTrees("leaves");
+    public static final TagKey<Block> DT_SAPLINGS = dynamicTrees("saplings");
 
     private TTBlockTags() {}
 
@@ -66,5 +73,9 @@ public final class TTBlockTags {
 
     private static TagKey<Block> common(String path) {
         return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", path));
+    }
+
+    private static TagKey<Block> dynamicTrees(String path) {
+        return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(TTIds.DYNAMIC_TREES, path));
     }
 }

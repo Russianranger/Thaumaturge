@@ -5,7 +5,8 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.crucible.BlockEntityCrucible;
 import com.leclowndu93150.thaumaturge.content.essentia.BlockEntityCentrifuge;
 import com.leclowndu93150.thaumaturge.content.essentia.crystalizer.BlockEntityEssentiaCrystalizer;
-import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockEntityJar;
+import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
+import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockEntityJarBrain;
 import com.leclowndu93150.thaumaturge.content.essentia.reservoir.BlockEntityEssentiaReservoir;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.BlockEntityThaumatorium;
@@ -26,7 +27,7 @@ import org.jspecify.annotations.Nullable;
 final class JadeEssentiaDetails {
     private JadeEssentiaDetails() {}
 
-    static void jar(BlockEntityJar jar, JadeDetailBuilder data) {
+    static void jar(AbstractBlockEntityJar jar, JadeDetailBuilder data) {
         data.storage(jar.getContents(jar.getLevel().registryAccess()), jar.capacity(), false);
         filter(data, jar, jar.aspectFilterKey());
     }
@@ -65,6 +66,9 @@ final class JadeEssentiaDetails {
     }
     static void reservoir(BlockEntityEssentiaReservoir reservoir, JadeDetailBuilder data) {
         data.storage(reservoir.contents(), BlockEntityEssentiaReservoir.CAPACITY, false);
+    }
+    static void brainJar(BlockEntityJarBrain brain, JadeDetailBuilder data) {
+        data.summary("jade.thaumaturge.brain_jar.stored_xp", brain.xp(), BlockEntityJarBrain.XP_MAX);
     }
 
     static void tube(BlockEntityTube tube, JadeDetailBuilder data) {

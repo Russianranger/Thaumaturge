@@ -18,7 +18,20 @@ public final class TTIds {
     public static final String FTB_LIBRARY = "ftblibrary";
     public static final String IRIS = "iris";
     public static final String DYNAMIC_TREES = "dynamictrees";
+    public static final String BIOMES_O_PLENTY = "biomesoplenty";
     public static final Identifier DYNAMIC_TREES_RESOURCE_PACK = rl("resourcepacks/dynamictrees");
+    public static final Identifier DT_SILVERWOOD_BRANCH = rl("silverwood_branch");
+    public static final Identifier DT_GREATWOOD_BRANCH = rl("greatwood_branch");
+    public static final Identifier DT_STRIPPED_SILVERWOOD_BRANCH = rl("stripped_silverwood_branch");
+    public static final Identifier DT_STRIPPED_GREATWOOD_BRANCH = rl("stripped_greatwood_branch");
+    public static final Identifier DT_SILVERWOOD_LEAVES = rl("silverwood_leaves");
+    public static final Identifier DT_GREATWOOD_LEAVES = rl("greatwood_leaves");
+    public static final Identifier DT_SILVERWOOD_SAPLING = rl("silverwood_sapling");
+    public static final Identifier DT_GREATWOOD_SAPLING = rl("greatwood_sapling");
+    public static final Identifier DT_SILVERWOOD_SEED = rl("silverwood_seed");
+    public static final Identifier DT_GREATWOOD_SEED = rl("greatwood_seed");
+    public static final Identifier DT_SHIMMERLEAF_FEATURE = rl("shimmerleaf");
+    public static final Identifier DT_TREE_FOOTPRINT_FEATURE = rl("tree_footprint");
 
     private TTIds() {}
 

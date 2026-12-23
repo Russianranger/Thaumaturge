@@ -65,6 +65,7 @@ import com.leclowndu93150.thaumaturge.content.eldritch.block.BlockEldritchNothin
 import com.leclowndu93150.thaumaturge.content.eldritch.block.BlockEldritchObelisk;
 import com.leclowndu93150.thaumaturge.content.eldritch.block.BlockEldritchStructure;
 import com.leclowndu93150.thaumaturge.content.eldritch.block.BlockEldritchTrap;
+import com.leclowndu93150.thaumaturge.content.eldritch.lock.BlockEldritchDoor;
 import com.leclowndu93150.thaumaturge.content.eldritch.lock.BlockEldritchLock;
 import com.leclowndu93150.thaumaturge.content.eldritch.portal.BlockEldritchPortal;
 import com.leclowndu93150.thaumaturge.content.eldritch.reliquary.BlockEldritchReliquary;
@@ -76,6 +77,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.bellows.BlockBellows;
 import com.leclowndu93150.thaumaturge.content.essentia.crystalizer.BlockEssentiaCrystalizer;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockJar;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockJarBrain;
+import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockJarCreative;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockJarVoid;
 import com.leclowndu93150.thaumaturge.content.essentia.reservoir.BlockEssentiaReservoir;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockAlembic;
@@ -131,6 +133,7 @@ import com.leclowndu93150.thaumaturge.content.world.plant.MagicPlantBlock;
 import com.leclowndu93150.thaumaturge.content.world.plant.MagicPlantTraits;
 import com.leclowndu93150.thaumaturge.content.world.tree.BlockSaplingTT;
 import com.leclowndu93150.thaumaturge.content.world.tree.BlockSilverwoodNodeLog;
+import com.leclowndu93150.thaumaturge.content.world.tree.BlockWideTrunkLog;
 import com.leclowndu93150.thaumaturge.content.world.tree.TTTreeGrowers;
 import java.util.EnumMap;
 import java.util.Map;
@@ -236,6 +239,9 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.NONE).strength(0.3F).sound(TTSoundTypes.JAR.get()).noOcclusion());
 
     public static final DeferredBlock<BlockJarVoid> JAR_VOID = BLOCKS.registerBlock("jar_void", BlockJarVoid::new,
+            props -> props.mapColor(MapColor.NONE).strength(0.3F).sound(TTSoundTypes.JAR.get()).noOcclusion());
+
+    public static final DeferredBlock<BlockJarCreative> JAR_CREATIVE = BLOCKS.registerBlock("jar_creative", BlockJarCreative::new,
             props -> props.mapColor(MapColor.NONE).strength(0.3F).sound(TTSoundTypes.JAR.get()).noOcclusion());
 
     public static final DeferredBlock<BlockTube> TUBE = BLOCKS.registerBlock("tube", BlockTube::new, TTBlocks::tubeProps);
@@ -631,7 +637,7 @@ public final class TTBlocks {
     public static final DeferredBlock<BlockSaplingTT> SAPLING_SILVERWOOD = BLOCKS.registerBlock("sapling_silverwood", props -> new BlockSaplingTT(TTTreeGrowers.SILVERWOOD, props),
             props -> props.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY));
 
-    public static final DeferredBlock<RotatedPillarBlock> LOG_GREATWOOD = BLOCKS.registerBlock("log_greatwood", RotatedPillarBlock::new,
+    public static final DeferredBlock<BlockWideTrunkLog> LOG_GREATWOOD = BLOCKS.registerBlock("log_greatwood", BlockWideTrunkLog::new,
             props -> props.mapColor(MapColor.WOOD).strength(2.0F, 5.0F).sound(SoundType.WOOD).ignitedByLava());
 
     public static final DeferredBlock<RotatedPillarBlock> WOOD_GREATWOOD = BLOCKS.registerBlock("greatwood", RotatedPillarBlock::new,
@@ -872,7 +878,7 @@ public final class TTBlocks {
 
     public static final DeferredBlock<RotatedPillarBlock> STONE_ELDRITCH_PILLAR = BLOCKS.registerBlock("stone_eldritch_pillar", RotatedPillarBlock::new, TTBlocks::eldritchStoneProps);
 
-    public static final DeferredBlock<Block> ELDRITCH_DOOR = BLOCKS.registerBlock("eldritch_door", Block::new,
+    public static final DeferredBlock<BlockEldritchDoor> ELDRITCH_DOOR = BLOCKS.registerBlock("eldritch_door", BlockEldritchDoor::new,
             props -> props.mapColor(MapColor.COLOR_BLACK).strength(-1.0F, Float.MAX_VALUE).sound(SoundType.STONE).lightLevel(state -> 12));
 
     public static final DeferredBlock<Block> ELDRITCH_PEDESTAL = BLOCKS.registerBlock("eldritch_pedestal", Block::new,

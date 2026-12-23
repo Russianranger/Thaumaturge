@@ -48,7 +48,6 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity imple
     private static final int PULL_TICKS = 5;
     private static final int SINGLE_UNIT = 1;
     private static final int FIRST_SIDE = 0;
-    private static final int NO_ARM = -1;
     private static final int NO_SUCTION = 0;
     private static final @Nullable Holder<IAspect> NO_SUCTION_TYPE = null;
     private static final float TOOL_VOLUME = 0.5F;
@@ -124,17 +123,20 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity imple
         if (level.isClientSide()) {
             return true;
         }
-        int arm = lookedAtArm(level, player, pos);
-        boolean handled = arm != NO_ARM && handleCasterClick(arm, player.isShiftKeyDown());
+        BlockHitResult hit = BlockEssentiaTransport.traceLook(level, player, pos);
+        if (hit == null) {
+            return false;
+        }
+        int arm = resolveClickPart(BlockEssentiaTransport.resolveSubHit(level.getBlockState(pos), hit, pos), hit.getDirection());
+        boolean handled = handleCasterClick(arm, player.isShiftKeyDown());
         if (handled) {
             player.swing(hand);
         }
         return handled;
     }
 
-    private static int lookedAtArm(Level level, Player player, BlockPos pos) {
-        BlockHitResult hit = BlockEssentiaTransport.traceLook(level, player, pos);
-        return hit == null ? NO_ARM : BlockEssentiaTransport.resolveSubHit(level.getBlockState(pos), hit, pos);
+    public int resolveClickPart(int part, Direction hitFace) {
+        return part == TubeGeometry.CORE_HIT && !isSideOpen(hitFace) ? hitFace.ordinal() : part;
     }
 
     public boolean handleCasterClick(int part, boolean sneaking) {
@@ -264,6 +266,11 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity imple
 
     @Override
     public int takeEssentia(Holder<IAspect> kind, int amount, Direction side) {
+        return takeEssentia(kind, amount, side, false);
+    }
+
+    @Override
+    public int takeEssentia(Holder<IAspect> kind, int amount, Direction side, boolean simulate) {
         if (side == null || !canOutputTo(side)) {
             return 0;
         }
@@ -271,6 +278,9 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity imple
         int moved = Math.min(amount, contents.amountOf(kind));
         if (outbid || moved < SINGLE_UNIT) {
             return 0;
+        }
+        if (simulate) {
+            return moved;
         }
         boolean removed = drain(kind, moved);
         return removed ? moved : 0;
@@ -283,8 +293,24 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity imple
 
     @Override
     public int addEssentia(Holder<IAspect> kind, int amount, Direction side) {
+        return addEssentia(kind, amount, side, false);
+    }
+
+    @Override
+    public int addEssentia(Holder<IAspect> kind, int amount, Direction side, boolean simulate) {
         boolean accepted = side != null && canInputFrom(side) && kind.unwrapKey().isPresent();
-        return accepted ? insert(kind, amount) : 0;
+        if (!accepted) {
+            return 0;
+        }
+        if (simulate) {
+            return amount == SINGLE_UNIT && !isFull() ? SINGLE_UNIT : 0;
+        }
+        return insert(kind, amount);
+    }
+
+    @Override
+    public int spaceFor(Holder<IAspect> kind, Direction side) {
+        return side != null && canInputFrom(side) ? Math.max(0, MAX_AMOUNT - heldTotal()) : 0;
     }
 
     @Override

@@ -1,9 +1,11 @@
 package com.leclowndu93150.thaumaturge.client.item;
 
+import com.leclowndu93150.thaumaturge.api.aspect.AspectCapabilities;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectIndexAccess;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspectContainer;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeModifier;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanKeys;
@@ -57,6 +59,7 @@ public final class ThaumometerLensRenderer {
     private static final float NAME_Y = -0.25F;
     private static final float NAME_FRONT_Z = 0.0005F;
     private static final float NAME_BASE_SCALE = 0.005F;
+    private static final float NAME_MIN_SCALE = 0.001F;
     private static final float NAME_SCALE_STEP = 0.000025F;
     private static final int NAME_FULL_SCALE_WIDTH = 90;
     private static final float GRID_SCALE = 0.0075F;
@@ -68,6 +71,8 @@ public final class ThaumometerLensRenderer {
     private static final float AMOUNT_SCALE = 0.5F;
     private static final float AMOUNT_GAP = 1.0F;
     private static final float TAG_ALPHA = 1.0F;
+
+    private static @Nullable CachedReadout cached;
 
     private ThaumometerLensRenderer() {}
 
@@ -93,6 +98,17 @@ public final class ThaumometerLensRenderer {
     }
 
     private static Readout readoutOf(ClientLevel level, AbstractClientPlayer player, ScanTarget target) {
+        long gameTime = level.getGameTime();
+        CachedReadout last = cached;
+        if (last != null && last.matches(level, player, target, gameTime)) {
+            return last.readout();
+        }
+        Readout readout = freshReadout(level, player, target);
+        cached = new CachedReadout(level, player, target, gameTime, readout);
+        return readout;
+    }
+
+    private static Readout freshReadout(ClientLevel level, AbstractClientPlayer player, ScanTarget target) {
         if (target instanceof ScannedBlock(BlockPos pos)) {
             return blockReadout(level, player, target, pos);
         }
@@ -112,10 +128,14 @@ public final class ThaumometerLensRenderer {
         }
         BlockState state = level.getBlockState(pos);
         ItemStack pick = ScanningManager.stackOf(player, target);
-        if (pick.isEmpty()) {
-            return Readout.plain(state.getBlock().getName(), AspectList.EMPTY);
+        Component name = pick.isEmpty() || !state.getFluidState().isEmpty() ? state.getBlock().getName() : pick.getHoverName();
+        IAspectContainer container = level.getCapability(AspectCapabilities.CONTAINER, pos, null);
+        if (container != null && !container.getAspects().isEmpty()) {
+            return Readout.plain(name, container.getAspects());
         }
-        Component name = state.getFluidState().isEmpty() ? pick.getHoverName() : state.getBlock().getName();
+        if (pick.isEmpty()) {
+            return Readout.plain(name, AspectList.EMPTY);
+        }
         return Readout.plain(name, knownOrEmpty(player, ScanKeys.item(pick.getItem()), () -> AspectIndexAccess.index().of(pick)));
     }
 
@@ -160,7 +180,7 @@ public final class ThaumometerLensRenderer {
         if (width <= NAME_FULL_SCALE_WIDTH) {
             return NAME_BASE_SCALE;
         }
-        return NAME_BASE_SCALE - NAME_SCALE_STEP * (width - NAME_FULL_SCALE_WIDTH);
+        return Math.max(NAME_MIN_SCALE, NAME_BASE_SCALE - NAME_SCALE_STEP * (width - NAME_FULL_SCALE_WIDTH));
     }
 
     private static void submitName(Font font, PoseStack poseStack, SubmitNodeCollector collector, Component name) {
@@ -217,6 +237,12 @@ public final class ThaumometerLensRenderer {
         poseStack.scale(scale, scale, scale);
         drawText(collector, poseStack, text, x, y, shadow, color);
         poseStack.popPose();
+    }
+
+    private record CachedReadout(ClientLevel level, AbstractClientPlayer player, ScanTarget target, long gameTime, Readout readout) {
+        boolean matches(ClientLevel currentLevel, AbstractClientPlayer currentPlayer, ScanTarget currentTarget, long currentGameTime) {
+            return level == currentLevel && player == currentPlayer && gameTime == currentGameTime && target.equals(currentTarget);
+        }
     }
 
     private record Readout(Component name, @Nullable Component nodeLine, AspectList aspects) {

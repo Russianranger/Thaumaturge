@@ -54,6 +54,7 @@ import com.leclowndu93150.thaumaturge.content.entity.projectile.EntityGrapple;
 import com.leclowndu93150.thaumaturge.content.golem.EntityThaumaturgeGolem;
 import com.leclowndu93150.thaumaturge.content.misc.alumentum.ThrownAlumentum;
 import com.leclowndu93150.thaumaturge.content.taint.entity.EntityTaintSpore;
+import com.leclowndu93150.thaumaturge.content.taint.entity.ability.ThrownTaintedEgg;
 import com.leclowndu93150.thaumaturge.content.taint.entity.EntityTaintSporeSwarmer;
 import com.leclowndu93150.thaumaturge.content.wands.EntityAspectOrb;
 import java.util.function.Supplier;
@@ -68,6 +69,8 @@ import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.content.entity.ranger.EntityCultistRanger;
+import com.leclowndu93150.thaumaturge.content.entity.ranger.EntityCultistRangerCaptain;
 
 public final class TTEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, TTIds.MODID);
@@ -141,6 +144,9 @@ public final class TTEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<EntityBottleTaint>> BOTTLE_TAINT = register("bottle_taint",
             () -> EntityType.Builder.<EntityBottleTaint>of(EntityBottleTaint::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(8).updateInterval(10));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<ThrownTaintedEgg>> TAINTED_EGG = register("tainted_egg",
+            () -> EntityType.Builder.<ThrownTaintedEgg>of(ThrownTaintedEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
+
     public static final DeferredHolder<EntityType<?>, EntityType<SpellProjectile>> FOCUS_PROJECTILE = register("focus_projectile",
             () -> EntityType.Builder.<SpellProjectile>of(SpellProjectile::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(6).updateInterval(5));
 
@@ -188,6 +194,12 @@ public final class TTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityCultistCleric>> CULTIST_CLERIC = register("cultist_cleric",
             () -> EntityType.Builder.of(EntityCultistCleric::new, MobCategory.MONSTER).sized(0.6F, 1.8F).eyeHeight(1.62F).notInPeaceful().clientTrackingRange(8).updateInterval(3));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EntityCultistRanger>> CULTIST_RANGER = register("cultist_ranger",
+            () -> EntityType.Builder.of(EntityCultistRanger::new, MobCategory.MONSTER).sized(0.6F, 1.8F).eyeHeight(1.62F).notInPeaceful().clientTrackingRange(8).updateInterval(3));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EntityCultistRangerCaptain>> CULTIST_RANGER_CAPTAIN = register("cultist_ranger_captain",
+            () -> EntityType.Builder.of(EntityCultistRangerCaptain::new, MobCategory.MONSTER).sized(0.6F, 1.8F).eyeHeight(1.62F).notInPeaceful().clientTrackingRange(8).updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityCultistLeader>> CULTIST_LEADER = register("cultist_leader",
             () -> EntityType.Builder.of(EntityCultistLeader::new, MobCategory.MONSTER).sized(0.75F, 2.25F).notInPeaceful().clientTrackingRange(10).updateInterval(3));

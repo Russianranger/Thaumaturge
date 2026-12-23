@@ -19,7 +19,6 @@ import com.leclowndu93150.thaumaturge.client.model.entity.EldritchGuardianModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.FocusMineModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.GrapplerModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.JarBrineModel;
-import com.leclowndu93150.thaumaturge.client.model.entity.ManaPodModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.MatrixCubeModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.PechModel;
 import com.leclowndu93150.thaumaturge.client.model.entity.ResearchTableModel;
@@ -44,10 +43,12 @@ import net.minecraft.client.renderer.entity.ChickenRenderer;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
 import net.minecraft.client.renderer.entity.PigRenderer;
 import net.minecraft.client.renderer.entity.SheepRenderer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import com.leclowndu93150.thaumaturge.client.model.gear.RangerArmorModel;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class TTEntityRenderers {
@@ -79,13 +80,17 @@ public final class TTEntityRenderers {
         event.registerLayerDefinition(TTModelLayers.ELDRITCH_GUARDIAN, EldritchGuardianModel::createLayer);
         event.registerLayerDefinition(TTModelLayers.RESEARCH_TABLE, ResearchTableModel::createLayer);
         event.registerLayerDefinition(TTModelLayers.DECONSTRUCTION_TABLE, DeconTableModel::createLayer);
-        event.registerLayerDefinition(TTModelLayers.MANA_POD, ManaPodModel::createLayer);
         event.registerLayerDefinition(TTModelLayers.PRAETOR_ARMOR_HEAD, PraetorArmorModel::createHead);
         event.registerLayerDefinition(TTModelLayers.PRAETOR_ARMOR_CHEST, PraetorArmorModel::createChest);
         event.registerLayerDefinition(TTModelLayers.PRAETOR_ARMOR_LEGS, PraetorArmorModel::createLegs);
         event.registerLayerDefinition(TTModelLayers.KNIGHT_ARMOR_HEAD, KnightArmorModel::createHead);
         event.registerLayerDefinition(TTModelLayers.KNIGHT_ARMOR_CHEST, KnightArmorModel::createChest);
         event.registerLayerDefinition(TTModelLayers.KNIGHT_ARMOR_LEGS, KnightArmorModel::createLegs);
+        event.registerLayerDefinition(TTModelLayers.RANGER_ARMOR_HEAD, () -> RangerArmorModel.createHead(false));
+        event.registerLayerDefinition(TTModelLayers.RANGER_ARMOR_CHEST, () -> RangerArmorModel.createChest(false));
+        event.registerLayerDefinition(TTModelLayers.RANGER_ARMOR_LEGS, RangerArmorModel::createLegs);
+        event.registerLayerDefinition(TTModelLayers.CAPTAIN_ARMOR_HEAD, () -> RangerArmorModel.createHead(true));
+        event.registerLayerDefinition(TTModelLayers.CAPTAIN_ARMOR_CHEST, () -> RangerArmorModel.createChest(true));
         event.registerLayerDefinition(TTModelLayers.FORTRESS_ARMOR_HEAD, FortressArmorModel::createHead);
         event.registerLayerDefinition(TTModelLayers.FORTRESS_ARMOR_CHEST, FortressArmorModel::createChest);
         event.registerLayerDefinition(TTModelLayers.FORTRESS_ARMOR_LEGS, FortressArmorModel::createLegs);
@@ -139,6 +144,7 @@ public final class TTEntityRenderers {
         event.registerEntityRenderer(TTEntities.SPELL_SPRITE.get(), NoModelRenderer::new);
         event.registerEntityRenderer(TTEntities.FALLING_TAINT.get(), FallingTaintRenderer::new);
         event.registerEntityRenderer(TTEntities.BOTTLE_TAINT.get(), BottleTaintRenderer::new);
+        event.registerEntityRenderer(TTEntities.TAINTED_EGG.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(TTEntities.SPECIAL_ITEM.get(), SpecialItemRenderer::new);
         event.registerEntityRenderer(TTEntities.FOLLOWING_ITEM.get(), ItemEntityRenderer::new);
         event.registerEntityRenderer(TTEntities.ALUMENTUM.get(), EmptyEntityRenderer::new);
@@ -149,13 +155,15 @@ public final class TTEntityRenderers {
         event.registerEntityRenderer(TTEntities.INHABITED_ZOMBIE.get(), InhabitedZombieRenderer::new);
         event.registerEntityRenderer(TTEntities.ELDRITCH_GUARDIAN.get(), EldritchGuardianRenderer::new);
         event.registerEntityRenderer(TTEntities.CULTIST_LEADER.get(), CultistLeaderRenderer::new);
-        event.registerEntityRenderer(TTEntities.CULTIST_PORTAL_GREATER.get(), CultistPortalGreaterRenderer::new);
+        event.registerEntityRenderer(TTEntities.CULTIST_PORTAL_GREATER.get(), CultistPortalRenderer::greater);
         event.registerEntityRenderer(TTEntities.ELDRITCH_GOLEM.get(), EldritchGolemRenderer::new);
         event.registerEntityRenderer(TTEntities.ELDRITCH_WARDEN.get(), EldritchWardenRenderer::new);
         event.registerEntityRenderer(TTEntities.TAINTACLE_GIANT.get(), context -> new TaintacleRenderer(context, TAINTACLE_GIANT_SHADOW));
         event.registerEntityRenderer(TTEntities.CULTIST_KNIGHT.get(), CultistRenderer::new);
         event.registerEntityRenderer(TTEntities.CULTIST_CLERIC.get(), CultistClericRenderer::new);
-        event.registerEntityRenderer(TTEntities.CULTIST_PORTAL_LESSER.get(), CultistPortalRenderer::new);
+        event.registerEntityRenderer(TTEntities.CULTIST_RANGER.get(), CultistRenderer::new);
+        event.registerEntityRenderer(TTEntities.CULTIST_RANGER_CAPTAIN.get(), CultistRenderer::new);
+        event.registerEntityRenderer(TTEntities.CULTIST_PORTAL_LESSER.get(), CultistPortalRenderer::lesser);
         event.registerEntityRenderer(TTEntities.ELDRITCH_ORB.get(), EldritchOrbRenderer::new);
         event.registerEntityRenderer(TTEntities.GOLEM_ORB.get(), GolemOrbRenderer::new);
         event.registerEntityRenderer(TTEntities.ASPECT_ORB.get(), AspectOrbRenderer::new);

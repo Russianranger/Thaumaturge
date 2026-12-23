@@ -22,6 +22,11 @@ import com.leclowndu93150.thaumaturge.data.datamap.InfusionModifierProvider;
 import com.leclowndu93150.thaumaturge.data.datamap.SmelterStatsProvider;
 import com.leclowndu93150.thaumaturge.data.datamap.EntityAspectsProvider;
 import com.leclowndu93150.thaumaturge.data.datamap.FocusTierProvider;
+import com.leclowndu93150.thaumaturge.data.datamap.CrystalTrimMaterialProvider;
+import com.leclowndu93150.thaumaturge.data.datamap.TrimMaterialBonusProvider;
+import com.leclowndu93150.thaumaturge.data.trim.TTTrimBootstrap;
+import com.leclowndu93150.thaumaturge.data.trade.TTVillagerTradeBootstrap;
+import com.leclowndu93150.thaumaturge.data.tag.TTVillagerTradeTagsProvider;
 import com.leclowndu93150.thaumaturge.data.datamap.FuelValuesProvider;
 import com.leclowndu93150.thaumaturge.data.datamap.GolemAccessoryItemProvider;
 import com.leclowndu93150.thaumaturge.data.datamap.InfernalBonusProvider;
@@ -54,6 +59,7 @@ import com.leclowndu93150.thaumaturge.data.tag.TTBiomeTagsProvider;
 import com.leclowndu93150.thaumaturge.data.tag.TTBlockTagsProvider;
 import com.leclowndu93150.thaumaturge.data.tag.TTDamageTypeTagsProvider;
 import com.leclowndu93150.thaumaturge.data.tag.TTEntityTypeTagsProvider;
+import com.leclowndu93150.thaumaturge.data.tag.TTFluidTagsProvider;
 import com.leclowndu93150.thaumaturge.data.tag.TTItemTagsProvider;
 import com.leclowndu93150.thaumaturge.data.tag.TTMobEffectTagsProvider;
 import com.leclowndu93150.thaumaturge.data.worldgen.aspect.AspectBootstrap;
@@ -77,6 +83,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import com.leclowndu93150.thaumaturge.data.tag.TTStructureTagsProvider;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class TTDataGenerators {
@@ -93,7 +100,8 @@ public final class TTDataGenerators {
                 .add(SpellPart.REGISTRY_KEY, SpellPartBootstrap::bootstrap).add(AspectAffinity.REGISTRY_KEY, AffinityBootstrap::bootstrap)
                 .add(Registries.PROCESSOR_LIST, LabyrinthProcessorBootstrap::bootstrap).add(RoomType.REGISTRY_KEY, LabyrinthRoomBootstrap::bootstrap)
                 .add(LabyrinthEncounter.REGISTRY_KEY, LabyrinthEncounterBootstrap::bootstrap).add(LabyrinthDefinition.REGISTRY_KEY, LabyrinthDefinitionBootstrap::bootstrap)
-                .add(ObeliskSite.REGISTRY_KEY, ObeliskSiteBootstrap::bootstrap).add(InstabilityOutcome.REGISTRY_KEY, InstabilityOutcomeBootstrap::bootstrap);
+                .add(ObeliskSite.REGISTRY_KEY, ObeliskSiteBootstrap::bootstrap).add(InstabilityOutcome.REGISTRY_KEY, InstabilityOutcomeBootstrap::bootstrap)
+                .add(Registries.TRIM_MATERIAL, TTTrimBootstrap::materials).add(Registries.TRIM_PATTERN, TTTrimBootstrap::patterns).add(Registries.VILLAGER_TRADE, TTVillagerTradeBootstrap::bootstrap);
         event.createDatapackRegistryObjects(registries);
 
         event.createProvider(TTEnglishProvider::new);
@@ -115,15 +123,20 @@ public final class TTDataGenerators {
         event.createProvider(TTCurioProvider::new);
         event.createProvider(EnchantingStatsProvider::new);
         event.createProvider(FocusTierProvider::new);
+        event.createProvider(TrimMaterialBonusProvider::new);
+        event.createProvider(CrystalTrimMaterialProvider::new);
         event.createProvider(LabyrinthRoomProvider::new);
         event.createProvider(SparseTemplateProvider::new);
 
         event.createBlockAndItemTags(TTBlockTagsProvider::new, TTItemTagsProvider::new);
         event.createProvider(TTDamageTypeTagsProvider::new);
+        event.createProvider(TTStructureTagsProvider::new);
         event.createProvider(TTBiomeTagsProvider::new);
         event.createProvider(TTMobEffectTagsProvider::new);
+        event.createProvider(TTFluidTagsProvider::new);
         event.createProvider(TTEntityTypeTagsProvider::new);
         event.createProvider(TTLabyrinthRoomTagsProvider::new);
+        event.createProvider(TTVillagerTradeTagsProvider::new);
 
         event.createProvider((output, lookupProvider) -> new LootTableProvider(output, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(TTBlockLootSubProvider::new, LootContextParamSets.BLOCK),

@@ -25,6 +25,7 @@ import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -203,6 +204,11 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
     @Override
     public GolemProperties properties() {
         return entityData.get(DATA_PROPERTIES);
+    }
+
+    @Override
+    protected Component getTypeName() {
+        return properties().name(super.getTypeName());
     }
 
     @Override
@@ -502,6 +508,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
     @Override
     public void setProperties(IGolemProperties properties) {
         storeProperties(GolemProperties.of(properties));
+        recomputeStats();
     }
 
     public int getRankXp() {
@@ -582,7 +589,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         if (storedHome.isEmpty()) {
             storedHome = LegacyGolemSave.readHome(input);
         }
-        setHomeTo(storedHome.orElse(BlockPos.ZERO), GolemStatSheet.HOME_RADIUS);
+        setHomeTo(storedHome.orElse(blockPosition()), GolemStatSheet.HOME_RADIUS);
     }
 
     boolean hasTrait(DeferredHolder<GolemTrait, GolemTrait> trait) {

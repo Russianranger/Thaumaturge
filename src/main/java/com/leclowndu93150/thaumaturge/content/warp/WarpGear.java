@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.IWarpingGear;
 import com.leclowndu93150.thaumaturge.api.warp.ItemWarp;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
+import com.leclowndu93150.thaumaturge.content.equipment.trim.TrimBonuses;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTDataMaps;
 import java.util.List;
@@ -13,7 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 
 public final class WarpGear {
-    private static final List<EquipmentSlot> WORN_SLOTS = List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.BODY);
+    private static final List<EquipmentSlot> WORN_SLOTS = List.of(EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND, EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET,
+            EquipmentSlot.BODY);
     private static final int NO_STACK_WARP = 0;
 
     private WarpGear() {}
@@ -26,7 +28,7 @@ public final class WarpGear {
         if (stack.getItem() instanceof IWarpingGear gear) {
             warp += gear.warp(stack, wearer);
         }
-        return warp + craftingWarp(stack);
+        return warp + TrimBonuses.of(stack).warp() + craftingWarp(stack);
     }
 
     public static int craftingWarp(ItemStack stack) {
@@ -38,7 +40,7 @@ public final class WarpGear {
     }
 
     public static int worn(LivingEntity wearer) {
-        int warp = stackWarp(wearer.getMainHandItem(), wearer);
+        int warp = 0;
         for (EquipmentSlot slot : WORN_SLOTS) {
             warp += stackWarp(wearer.getItemBySlot(slot), wearer);
         }

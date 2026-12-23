@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.data.tag;
 
+import net.minecraft.tags.TagEntry;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
@@ -76,6 +77,22 @@ public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
                 TTItems.SEAL_EMPTY.get(), TTItems.SEAL_EMPTY_ADVANCED.get(), TTItems.SEAL_HARVEST.get(), TTItems.SEAL_BUTCHER.get(), TTItems.SEAL_GUARD.get(), TTItems.SEAL_GUARD_ADVANCED.get(),
                 TTItems.SEAL_LUMBER.get(), TTItems.SEAL_BREAKER.get(), TTItems.SEAL_BREAKER_ADVANCED.get(), TTItems.SEAL_USE.get(), TTItems.SEAL_PROVIDER.get(), TTItems.SEAL_STOCK.get());
         tag(TTItemTags.RESEARCH_NOTES).add(TTItems.RESEARCH_NOTE.get(), TTItems.CELESTIAL_NOTES.get());
+        tag(ItemTags.BOOKSHELF_BOOKS).add(TTItems.THAUMONOMICON.get(), TTItems.THAUMONOMICON_CHEAT.get(), TTItems.THAUMONOMICON_SHARING.get(), TTItems.THAUMONOMICON_LINKING.get(),
+                TTItems.CURIO_RITES.get());
+        tag(TTItemTags.TRIM_MATERIALS).add(TTItems.INGOT_THAUMIUM.get(), TTItems.INGOT_VOID.get(), TTItems.ESSENTIA_CRYSTAL.get());
+        tag(ItemTags.TRIM_MATERIALS).add(TTItems.INGOT_BRASS.get()).addTag(TTItemTags.TRIM_MATERIALS);
+        tag(ItemTags.CAULDRON_CAN_REMOVE_DYE).add(TTItems.CRIMSON_PLATE_HELM.get(), TTItems.CRIMSON_PLATE_CHEST.get(), TTItems.CRIMSON_PLATE_LEGS.get(), TTItems.CRIMSON_RANGER_HELM.get(),
+                TTItems.CRIMSON_RANGER_CHEST.get(), TTItems.CRIMSON_RANGER_LEGS.get(), TTItems.CRIMSON_CAPTAIN_HELM.get(), TTItems.CRIMSON_CAPTAIN_CHEST.get(), TTItems.CRIMSON_ROBE_HELM.get(),
+                TTItems.CRIMSON_ROBE_CHEST.get(), TTItems.CRIMSON_ROBE_LEGS.get(), TTItems.CRIMSON_PRAETOR_HELM.get(), TTItems.CRIMSON_PRAETOR_CHEST.get(), TTItems.CRIMSON_PRAETOR_LEGS.get());
+        tag(ItemTags.TRIMMABLE_ARMOR).add(TTItems.THAUMIUM_HELM.get(), TTItems.THAUMIUM_CHEST.get(), TTItems.THAUMIUM_LEGS.get(), TTItems.THAUMIUM_BOOTS.get(), TTItems.VOID_HELM.get(),
+                TTItems.VOID_CHEST.get(), TTItems.VOID_LEGS.get(), TTItems.VOID_BOOTS.get(), TTItems.CLOTH_CHEST.get(), TTItems.CLOTH_LEGS.get(), TTItems.CLOTH_BOOTS.get(),
+                TTItems.GOGGLES_REVEALING.get(), TTItems.TRAVELLER_BOOTS.get());
+        tag(TTItemTags.MODELLED_TRIMMABLE_ARMOR).add(TTItems.CRIMSON_PLATE_HELM.get(), TTItems.CRIMSON_PLATE_CHEST.get(), TTItems.CRIMSON_PLATE_LEGS.get(), TTItems.CRIMSON_RANGER_HELM.get(),
+                TTItems.CRIMSON_RANGER_CHEST.get(), TTItems.CRIMSON_RANGER_LEGS.get(), TTItems.CRIMSON_CAPTAIN_HELM.get(), TTItems.CRIMSON_CAPTAIN_CHEST.get(), TTItems.CRIMSON_ROBE_HELM.get(),
+                TTItems.CRIMSON_ROBE_CHEST.get(), TTItems.CRIMSON_ROBE_LEGS.get(), TTItems.CRIMSON_BOOTS.get(), TTItems.CRIMSON_PRAETOR_HELM.get(), TTItems.CRIMSON_PRAETOR_CHEST.get(),
+                TTItems.CRIMSON_PRAETOR_LEGS.get(), TTItems.VOID_ROBE_HELM.get(), TTItems.VOID_ROBE_CHEST.get(), TTItems.VOID_ROBE_LEGS.get(), TTItems.FORTRESS_HELM.get(),
+                TTItems.FORTRESS_CHEST.get(), TTItems.FORTRESS_LEGS.get(), TTItems.THAUMOSTATIC_HARNESS.get());
+        tag(TTItemTags.TRIMMABLE_ARMOR).addTag(ItemTags.TRIMMABLE_ARMOR).addTag(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
         tag(TTItemTags.LOOT_CONTAINERS).add(TTItems.LOOT_BAG_COMMON.get(), TTItems.LOOT_BAG_UNCOMMON.get(), TTItems.LOOT_BAG_RARE.get(), TTItems.LOOT_URN_COMMON.get(), TTItems.LOOT_URN_UNCOMMON.get(),
                 TTItems.LOOT_URN_RARE.get(), TTItems.LOOT_CRATE_COMMON.get(), TTItems.LOOT_CRATE_UNCOMMON.get(), TTItems.LOOT_CRATE_RARE.get());
 
@@ -88,15 +105,20 @@ public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
         copy(Tags.Blocks.ORES_IN_GROUND_STONE, Tags.Items.ORES_IN_GROUND_STONE);
         copy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE);
         tag(Tags.Items.ORES).addTags(TTItemTags.ORES_AMBER, TTItemTags.ORES_CINNABAR);
+        tag(TTItemTags.DT_BRANCHES_THAT_BURN).add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_BRANCH)).add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_BRANCH));
+        tag(TTItemTags.DT_SEEDS).add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_SEED)).add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_SEED));
         tag(TTItemTags.RAW_MATERIALS_CINNABAR).add(TTItems.RAW_CINNABAR.get());
         tag(Tags.Items.RAW_MATERIALS).addTag(TTItemTags.RAW_MATERIALS_CINNABAR);
         tag(TTItemTags.SCAN_IRON).addTags(Tags.Items.ORES_IRON, Tags.Items.INGOTS_IRON, Tags.Items.STORAGE_BLOCKS_IRON);
 
         copy(TTBlockTags.STORAGE_BLOCKS_AMBER, TTItemTags.STORAGE_BLOCKS_AMBER);
+        copy(TTBlockTags.STORAGE_BLOCKS_FLESH, TTItemTags.STORAGE_BLOCKS_FLESH);
+        copy(TTBlockTags.STORAGE_BLOCKS_TALLOW, TTItemTags.STORAGE_BLOCKS_TALLOW);
         copy(TTBlockTags.STORAGE_BLOCKS_BRASS, TTItemTags.STORAGE_BLOCKS_BRASS);
         copy(TTBlockTags.STORAGE_BLOCKS_THAUMIUM, TTItemTags.STORAGE_BLOCKS_THAUMIUM);
         copy(TTBlockTags.STORAGE_BLOCKS_VOID_METAL, TTItemTags.STORAGE_BLOCKS_VOID_METAL);
-        tag(Tags.Items.STORAGE_BLOCKS).addTags(TTItemTags.STORAGE_BLOCKS_AMBER, TTItemTags.STORAGE_BLOCKS_BRASS, TTItemTags.STORAGE_BLOCKS_THAUMIUM, TTItemTags.STORAGE_BLOCKS_VOID_METAL);
+        tag(Tags.Items.STORAGE_BLOCKS).addTags(TTItemTags.STORAGE_BLOCKS_AMBER, TTItemTags.STORAGE_BLOCKS_BRASS, TTItemTags.STORAGE_BLOCKS_THAUMIUM, TTItemTags.STORAGE_BLOCKS_VOID_METAL,
+                TTItemTags.STORAGE_BLOCKS_FLESH, TTItemTags.STORAGE_BLOCKS_TALLOW);
 
         tag(TTItemTags.INGOTS_BRASS).add(TTItems.INGOT_BRASS.get());
         tag(TTItemTags.INGOTS_THAUMIUM).add(TTItems.INGOT_THAUMIUM.get());
@@ -141,14 +163,22 @@ public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
         tag(ItemTags.AXES).add(TTItems.THAUMIUM_AXE.get(), TTItems.VOID_AXE.get(), TTItems.ELEMENTAL_AXE.get());
         tag(ItemTags.SHOVELS).add(TTItems.THAUMIUM_SHOVEL.get(), TTItems.VOID_SHOVEL.get(), TTItems.ELEMENTAL_SHOVEL.get());
         tag(ItemTags.HOES).add(TTItems.THAUMIUM_HOE.get(), TTItems.VOID_HOE.get(), TTItems.ELEMENTAL_HOE.get());
+        tag(TTItemTags.TAINT_TOOLS).add(TTItems.THAUMIUM_HOE.get(), TTItems.VOID_HOE.get(), TTItems.ELEMENTAL_HOE.get(), TTItems.PRIMAL_CRUSHER.get());
         tag(ItemTags.SPEARS).add(TTItems.THAUMIUM_SPEAR.get(), TTItems.VOID_SPEAR.get(), TTItems.ELEMENTAL_SPEAR.get());
+        Item[] shields = {TTItems.THAUMIUM_SHIELD.get(), TTItems.MIRROR_SHIELD.get(), TTItems.VOID_SHIELD.get()};
+        tag(Tags.Items.TOOLS_SHIELD).add(shields);
+        tag(ItemTags.DURABILITY_ENCHANTABLE).add(shields);
+        tag(TTItemTags.SHIELDS_WARDING).add(TTItems.THAUMIUM_SHIELD.get(), TTItems.VOID_SHIELD.get());
+        tag(TTItemTags.SHIELDS_REFLECTING).add(TTItems.MIRROR_SHIELD.get());
+        tag(TTItemTags.SHIELDS_SAPPING).add(TTItems.VOID_SHIELD.get());
 
         Item[] helmets = {TTItems.THAUMIUM_HELM.get(), TTItems.VOID_HELM.get(), TTItems.VOID_ROBE_HELM.get(), TTItems.FORTRESS_HELM.get(), TTItems.CRIMSON_PLATE_HELM.get(),
-                TTItems.CRIMSON_ROBE_HELM.get(), TTItems.CRIMSON_PRAETOR_HELM.get(), TTItems.GOGGLES_REVEALING.get()};
+                TTItems.CRIMSON_ROBE_HELM.get(), TTItems.CRIMSON_PRAETOR_HELM.get(), TTItems.GOGGLES_REVEALING.get(), TTItems.CRIMSON_RANGER_HELM.get(), TTItems.CRIMSON_CAPTAIN_HELM.get()};
         Item[] chestplates = {TTItems.THAUMIUM_CHEST.get(), TTItems.VOID_CHEST.get(), TTItems.VOID_ROBE_CHEST.get(), TTItems.FORTRESS_CHEST.get(), TTItems.CLOTH_CHEST.get(),
-                TTItems.CRIMSON_PLATE_CHEST.get(), TTItems.CRIMSON_ROBE_CHEST.get(), TTItems.CRIMSON_PRAETOR_CHEST.get(), TTItems.THAUMOSTATIC_HARNESS.get()};
+                TTItems.CRIMSON_PLATE_CHEST.get(), TTItems.CRIMSON_ROBE_CHEST.get(), TTItems.CRIMSON_PRAETOR_CHEST.get(), TTItems.THAUMOSTATIC_HARNESS.get(), TTItems.CRIMSON_RANGER_CHEST.get(),
+                TTItems.CRIMSON_CAPTAIN_CHEST.get()};
         Item[] leggings = {TTItems.THAUMIUM_LEGS.get(), TTItems.VOID_LEGS.get(), TTItems.VOID_ROBE_LEGS.get(), TTItems.FORTRESS_LEGS.get(), TTItems.CLOTH_LEGS.get(), TTItems.CRIMSON_PLATE_LEGS.get(),
-                TTItems.CRIMSON_ROBE_LEGS.get(), TTItems.CRIMSON_PRAETOR_LEGS.get()};
+                TTItems.CRIMSON_ROBE_LEGS.get(), TTItems.CRIMSON_PRAETOR_LEGS.get(), TTItems.CRIMSON_RANGER_LEGS.get()};
         Item[] boots = {TTItems.THAUMIUM_BOOTS.get(), TTItems.VOID_BOOTS.get(), TTItems.TRAVELLER_BOOTS.get(), TTItems.CLOTH_BOOTS.get(), TTItems.CRIMSON_BOOTS.get()};
         tag(ItemTags.HEAD_ARMOR).add(helmets);
         tag(TTItemTags.ARMORS_HELMETS).add(helmets);
@@ -161,6 +191,8 @@ public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
 
         tag(Tags.Items.MELEE_WEAPON_TOOLS).add(TTItems.THAUMIUM_SWORD.get(), TTItems.VOID_SWORD.get(), TTItems.ELEMENTAL_SWORD.get(), TTItems.CRIMSON_BLADE.get(), TTItems.THAUMIUM_AXE.get(),
                 TTItems.VOID_AXE.get(), TTItems.ELEMENTAL_AXE.get(), TTItems.THAUMIUM_SPEAR.get(), TTItems.VOID_SPEAR.get(), TTItems.ELEMENTAL_SPEAR.get());
+        tag(TTItemTags.CURIOSITIES).add(TTItems.CURIO_ARCANE.get(), TTItems.CURIO_PRESERVED.get(), TTItems.CURIO_ANCIENT.get(), TTItems.CURIO_ELDRITCH.get(), TTItems.CURIO_KNOWLEDGE.get(),
+                TTItems.CURIO_TWISTED.get(), TTItems.CURIO_RITES.get(), TTItems.PECH_WAND.get());
         tag(Tags.Items.MINING_TOOL_TOOLS).add(TTItems.THAUMIUM_PICKAXE.get(), TTItems.VOID_PICKAXE.get(), TTItems.ELEMENTAL_PICKAXE.get(), TTItems.PRIMAL_CRUSHER.get());
     }
 }

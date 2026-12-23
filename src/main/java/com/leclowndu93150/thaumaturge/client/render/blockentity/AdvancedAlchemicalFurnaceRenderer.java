@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
+import com.leclowndu93150.thaumaturge.client.render.SpriteVertex;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.golem.GolemMeshes;
 import com.leclowndu93150.thaumaturge.client.model.mesh.TTMeshPart;
@@ -52,6 +53,7 @@ public final class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRende
     private static final float CENTER = 0.5F;
     private static final int WHITE = 0xFFFFFFFF;
     private static final float NORMAL_OFFSET = 0.01F;
+    private static final float UPWARD_NORMAL = 0.5F;
     private static final float SAMPLE_QUARTER_TURN = Mth.HALF_PI;
     private static final int GOO_BLOCK_LIGHT = 12;
     private static final int BACKING_BLOCK_LIGHT = 9;
@@ -204,7 +206,11 @@ public final class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRende
             normal.normalize();
         }
         point.fma(NORMAL_OFFSET, normal);
-        return LevelRenderer.getLightCoords(level, BlockPos.containing(pos.getX() + point.x, pos.getY() + point.y, pos.getZ() + point.z));
+        BlockPos lightPos = BlockPos.containing(pos.getX() + point.x, pos.getY() + point.y, pos.getZ() + point.z);
+        if (normal.y > UPWARD_NORMAL && lightPos.equals(pos.above()) && level.getBlockState(lightPos).isSolidRender()) {
+            lightPos = lightPos.above();
+        }
+        return LevelRenderer.getLightCoords(level, lightPos);
     }
 
     private void submitEssentia(AdvancedAlchemicalFurnaceRenderState state, PoseStack poseStack, SubmitNodeCollector collector) {
@@ -259,7 +265,7 @@ public final class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRende
     }
 
     private static void panelVertex(VertexConsumer buffer, PoseStack.Pose pose, PanelPlane plane, float px, float py, float u, float v, int light, float nx, float ny, float nz) {
-        buffer.addVertex(pose, plane.x(px, py), plane.y(px, py), plane.z(px, py)).setColor(WHITE).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, nx, ny, nz);
+        SpriteVertex.add(buffer, pose, plane.x(px, py), plane.y(px, py), plane.z(px, py), WHITE, u, v, OverlayTexture.NO_OVERLAY, light, nx, ny, nz);
     }
 
     private static PanelPlane windowPlane(float startX, float spanX, float z) {
